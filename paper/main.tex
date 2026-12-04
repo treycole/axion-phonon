@@ -491,6 +491,9 @@ In this case, the magnetic axion coupling vanishes to all orders, whereas lattic
 
 \section{Computational Methodology}
 
+\label{sec:computational-methodology}
+
+Having established the symmetry constraints on the linear axion response, we now describe its evaluation from first principles. The central computational quantity is the non-Abelian Berry curvature in the joint space of crystal momentum and atomic displacements. We evaluate this quantity using Wannier interpolation, including the contributions arising from the position matrix elements and the variation of the Wannier basis with atomic displacement.
 
 \subsection{Wannier interpolation of the Berry curvature}
 
@@ -521,6 +524,114 @@ d_{\mu,cv}=\frac{[\bar U^\dagger(\partial_\mu\Hb)U]_{cv}}{E_v-E_c},\qquad a_\mu=
 \eqlab{ingredients}
 \end{gather}
 The internal part depends only on the Wannier-interpolated tight-binding Hamiltonian alone and reduces to the familiar non-Abelian Kubo formula. The external part depends solely on the off-diagonal terms of the position matrix. The cross part mixes the two. Each part is a $N_{occ} \times N_{occ}$ Hermitian matrix that transforms covariantly under a change of basis of the occupied states, but only their sum is independent of the particular choice of Wannier space. Two limits bracket the decomposition: an occupied-only Wannier set ($J=N_{occ}$) has $\bar{U}$ empty and gives pure external curvature, while point-like orbitals at their reference positions ($\Ab = 0$) give pure internal curvature. Traced over bands, \eq{split} reduces to the decomposition of Ref.~\cite{wang2006abinitio}. The full matrix-valued curvature, including the external contributions, also appears in the Wannier-interpolation formalism of Liu \emph{et al.}~\cite{liu2023covariant}.
+
+\subsection{The phonon direction and the projection gauge}
+\label{sec:phonon-direction}
+
+The extension of the Wannier-interpolation formalism
+to the phonon direction requires derivatives of both
+the Hamiltonian and the Wannier-gauge Berry
+connection with respect to the displacement
+amplitude $Q$. In addition, the variation of the
+Wannier basis introduces the connection
+\begin{equation}
+    (\mathbb A_Q)_{st}
+    =
+    i\langle u_s^{\rm W}|
+    \partial_Q u_t^{\rm W}\rangle .
+    \label{eq:wannier-phonon-connection}
+\end{equation}
+Unlike the momentum derivatives, these quantities
+cannot be obtained directly from a single set of
+Wannier matrix elements.
+
+To evaluate the response, we construct Wannier
+representations of the electronic structure at the
+reference configuration and at a configuration
+displaced by a small amplitude $\Delta Q$.
+The relative gauge of the two Wannier bases must
+be specified, since finite differences between
+independently chosen Wannier gauges would contain
+contributions from the change of gauge.
+
+We address this problem by using the Wannier
+functions of the reference structure as the trial
+functions for the displaced structure.
+Let $\hat P_{\rm W}(\mathbf k,Q)$ denote the projector
+onto the Wannier subspace at displacement $Q$.
+Suppressing the $\mathbf k$ dependence, we define
+the projected states
+\begin{equation}
+    |\phi_s(Q)\rangle
+    =
+    \hat P_{\rm W}(Q)|u_s^{\rm W}(0)\rangle
+\end{equation}
+and construct an orthonormal basis by symmetric
+orthonormalization,
+\begin{equation}
+    |u_s^{\rm W}(Q)\rangle
+    =
+    \sum_t |\phi_t(Q)\rangle
+    [S(Q)^{-1/2}]_{ts},
+\end{equation}
+where
+$S_{st}(Q)=\langle\phi_s(Q)|\phi_t(Q)\rangle$.
+
+At the reference configuration, $S(0)=I$.
+Furthermore, differentiation of
+$\hat P_{\rm W}^2=\hat P_{\rm W}$ gives
+\begin{equation}
+    \hat P_{\rm W}
+    (\partial_Q\hat P_{\rm W})
+    \hat P_{\rm W}=0.
+\end{equation}
+It follows that $\partial_Q S=0$ at $Q=0$, and hence
+\begin{equation}
+    \left.
+    \langle u_s^{\rm W}|
+    \partial_Q u_t^{\rm W}\rangle
+    \right|_{Q=0}=0.
+\end{equation}
+Thus, in this projection gauge,
+\begin{equation}
+    \mathbb A_Q(\mathbf k,0)=0.
+    \label{eq:vanishing-phonon-connection}
+\end{equation}
+This condition does not imply that the Wannier
+functions are independent of $Q$, but rather that
+their first-order variation has no component
+within the reference Wannier subspace.
+
+The mixed curl of the Wannier-gauge connection
+therefore reduces at the reference configuration to
+\begin{equation}
+    \mathbb\Omega_{iQ}
+    =
+    \partial_i\mathbb A_Q
+    -
+    \partial_Q\mathbb A_i
+    =
+    -\partial_Q\mathbb A_i.
+\end{equation}
+The quantities entering the mixed Berry curvature
+can consequently be evaluated using finite
+differences,
+\begin{align}
+    \partial_Q H
+    &\simeq
+    \frac{H(\mathbf k,\Delta Q)
+    -H(\mathbf k,0)}{\Delta Q},\\
+    \partial_Q\mathbb A_i
+    &\simeq
+    \frac{\mathbb A_i(\mathbf k,\Delta Q)
+    -\mathbb A_i(\mathbf k,0)}{\Delta Q}.
+\end{align}
+In forming these differences, the nominal orbital
+positions $\boldsymbol\tau_s$ are held fixed.
+The physical displacement of the Wannier functions
+is therefore included through the variation of
+the position matrix elements rather than through
+a change of the nominal orbital positions.
 
 \subsection{Derivatives along the phonon direction}
 \seclab{phonon-direction}
