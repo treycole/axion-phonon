@@ -24,8 +24,8 @@ production data; Figs. 2 (selection rules), 4 (workflow) and 8 (detection) are s
 `TBD` in the draft: the Zenodo DOI.
 
 **Running (11-03/04):**
-- The Y₂Ir₂O₇ U scan (`../data/Y2Ir2O7/studies/u_scan/README.md`): θ′ of pattern 3 against the gap at U = 2.75, 2.50,
-  2.25, 2.00 eV. U = 2.75: c₂ (221057-60); U = 2.50: pw2wannier90 and the pattern-3 NSCF.
+- The Y₂Ir₂O₇ U scan (`../data/Y2Ir2O7/studies/u_scan/README.md`): **stopped 11-05, left out of the paper** (user).
+  U = 2.75, 2.50 done (θ′ falls as the gap closes); U = 2.25 and 2.00 cancelled; the scan's `.mmn` files deleted.
 - Model convergence (decided 11-03, after the MnBi₂Te₄ window spread): MnBi₂Te₄ production window on the 10³ Wannier
   mesh; larger trial sets for both materials (Y₂Ir₂O₇ `Yd`, 216 WFs; MnBi₂Te₄ a probe set first); projectability of
   the production sets. Status rows in `../RESULTS.md`.

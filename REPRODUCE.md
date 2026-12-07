@@ -90,9 +90,9 @@ Paths of data are relative to `data/<material>/`. Job numbers are SGE job ids on
 | Fig. 1 overview | `analysis/figures/fig1.ipynb` | base SCF inputs (positions, moments), `dft/<pattern>_Q0.01/scf/` inputs (axion-charge directions), z_κ from Tables yio-charges / mbt-charges |
 | Fig. 3 bands + PDOS | `analysis/figures/fig3.ipynb` | `dft/base/bands/` (pw.x bands), production base `.chk` (Wannier bands), `dft/base/projwfc_k8/` (PDOS) |
 | Fig. 5 θ(Q) | `analysis/figures/fig5.ipynb` | YIO `windows/f12.422_w22.644_k8/dtheta_*/dtheta.npz` and `cs/theta_cs.npz`; MBT `windows/f10.962_w12.810_k8/dtheta_T2-_p*_Q0.0{1,3}/` |
-| Fig. 9 harmonic check (appendix) | `analysis/figures/fig9.ipynb` | YIO `dft/GM2-_p*_Q*/scf/`; MBT `phonons/amplitude_series/`, `phonons/force_constants/` |
+| Fig. 9 harmonic check (appendix) | `analysis/figures/fig9.ipynb` | YIO `dft/GM2-_p*_Q*/scf/`; MBT `dft/T2-_p*_Q*/scf/` |
 | Fig. 6 Y₂Ir₂O₇ | `analysis/figures/fig6.ipynb` | `dtheta_nk{4,6,8,12}_*` (nk sweep), `symmetry_GM2-_p2_Q0.01/`, `mode_couplings.log`, base and pattern SCF inputs |
-| Fig. 7 MnBi₂Te₄ | `analysis/figures/fig7.ipynb` | `phonons/force_constants/`, `windows/f10.962_w12.810_k8/dtheta_*`, `dtheta_dense_*` (k density), `c2_maps_*` |
+| Fig. 7 MnBi₂Te₄ | `analysis/figures/fig7.ipynb` | `dft/base/scf/`, `dft/T2-_p*_Q0.03/scf/`, `windows/f10.962_w12.810_k8/dtheta_*`, `dtheta_dense_*` (k density), `c2_maps_*` |
 | c₂ distribution (draft) | `analysis/figures/c2_distribution.ipynb` | MBT `dtheta_dense_T2-_p3_Q0.01/`, YIO `dtheta_nk12_*` |
 | Fig. 4 workflow | `analysis/figures/fig4.ipynb` | none (schematic; numbers quoted from the text) |
 | Figs. 2, 8 | schematics; placeholders in the draft | — |
@@ -104,7 +104,7 @@ Paths of data are relative to `data/<material>/`. Job numbers are SGE job ids on
 | Table patterns (YIO ∂θ/∂Q, both ends, 3-form, Q → 0) | pipeline steps 1–7 and `cs_theta.sh` at Q = 0.01–0.05 Å; fits a + bQ² + cQ⁴ in `analysis/figures/fig5.ipynb` | `Y2Ir2O7/windows/f12.422_w22.644_k8/dtheta_GM2-_p*_Q*/`, summary in `data/Y2Ir2O7/README.md` |
 | Table yio-charges, yio-modes | `analysis/yio/phonon/mode_couplings.py` | `Y2Ir2O7/windows/f12.422_w22.644_k8/mode_couplings.log` |
 | Table patterns-mbt, mbt-charges | pipeline steps 1–7 (tube list) | `MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p*_Q*/dtheta.log`, summary in `data/MnBi2Te4/README.md` |
-| Table mbt-modes, phonon checks | `analysis/mbt/phonon/phonon_frequencies.ipynb`, `analysis/figures/fig7.ipynb` | `MnBi2Te4/phonons/` |
+| Table mbt-modes, phonon checks | `analysis/mbt/phonon/phonon_frequencies.ipynb`, `analysis/figures/fig7.ipynb` | `MnBi2Te4/dft/base/scf/`, `dft/T2-_p*_Q0.03/scf/`, `dft/T2-_rigid_Q0.0{3,5}/scf/` |
 | Table symmetry-yio | `tests/symmetry/run_yio_symmetry.{sh,py}` (cluster; jobs 220828–30) | `Y2Ir2O7/windows/f12.422_w22.644_k8/symmetry_GM2-_p*_Q0.01/out/symmetry.log` |
 | Table symmetry-mbt | `tests/symmetry/run_mbt_symmetry.{sh,py}` (cluster; jobs 220823–26) and `analysis/mbt/symmetry/mbt_symmetry.ipynb` (pattern 3) | `MnBi2Te4/windows/f10.962_w12.810_k8/symmetry_*/` and `symmetry/` |
 | YIO k convergence (nk 4–12) | `analysis/validation/2026-11-03_k_sweeps/c2_variant.sh` (jobs 220779–220802) | `Y2Ir2O7/windows/f12.422_w22.644_k8/dtheta_nk*_*/` |

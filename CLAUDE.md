@@ -89,7 +89,7 @@ setup; `notes/meetings/`), `paper/` (the writeup: `draft/main_draft.tex`, figure
 
 Use the `axion` conda env (`conda activate axion`) for everything that
 touches Wannier data — it has pythtb on the **`external`** branch (needed for
-`W90.pos_r`/`_pos_r`; `main` and other topic branches raise `no '_pos_r'`),
+`TBModel.set_position_matrix_r` / `pos_r`; `main` and other topic branches lack them),
 plus scipy, matplotlib, nbformat/nbclient/nbconvert. `tests/unit`
 (pytest) is the only part of this repo that doesn't need it.
 

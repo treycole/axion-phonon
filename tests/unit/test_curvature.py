@@ -424,18 +424,18 @@ def _fake_model(seed=5, J=4, upper_energy=None, positions=True):
     lat = np.array([[3.0, 0.2, 0.0], [0.4, 3.5, 0.1], [0.0, 0.3, 4.1]])
     recip = 2.0 * np.pi * np.linalg.inv(lat).T
     tau = rng.uniform(-0.3, 0.3, size=(J, 3))
-    pos_r, ham_deg = {}, {}
-    for R in [(0, 0, 0), (1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (1, 1, -1), (-1, -1, 1)]:
-        ham_deg[R] = 1
-        block = rng.normal(size=(3, J, J)) + 1j * rng.normal(size=(3, J, J))
-        pos_r[R] = block if positions else np.zeros_like(block)
+    R = np.array([(0, 0, 0), (1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (1, 1, -1), (-1, -1, 1)])
+    A = rng.normal(size=(len(R), 3, J, J)) + 1j * rng.normal(size=(len(R), 3, J, J))
+    if not positions:
+        A[:] = 0
+    minus = [R.tolist().index((-R[r]).tolist()) for r in range(len(R))]
+    A = 0.5 * (A + A[minus].conj().swapaxes(-1, -2))  # Hermitian, as TBModel.set_position_matrix_r keeps it
     model = SimpleNamespace(
         norb=J,
         lattice=SimpleNamespace(lat_vecs=lat),
         recip_lat_vecs=recip,
         orb_vecs=tau,
-        _pos_r=pos_r,
-        _ham_deg=ham_deg,
+        pos_r=(R, A),
     )
     if upper_energy is not None:  # k-independent two-level model
         def hamiltonian(k, flatten_spin_axis=True):
@@ -459,9 +459,8 @@ class TestBlochSums(unittest.TestCase):
         model = _fake_model()
         pos = position_terms(model, dtype=np.complex128)
         origin = [i for i, R in enumerate(map(tuple, pos.R)) if R == (0, 0, 0)][0]
-        raw = model._pos_r[(0, 0, 0)]
-        hermitian = 0.5 * (raw + raw.conj().transpose(0, 2, 1))
-        centre = np.einsum("ass->sa", hermitian).real  # <0s|r|0s>
+        R, A = model.pos_r
+        centre = np.einsum("ass->sa", A[(R == 0).all(axis=1)][0]).real  # <0s|r|0s>
         tau_cartesian = model.orb_vecs @ model.lattice.lat_vecs
         np.testing.assert_allclose(
             np.einsum("ass->sa", pos.X[origin]).real, centre - tau_cartesian, atol=1e-12
@@ -478,9 +477,8 @@ class TestBlochSums(unittest.TestCase):
         tau_cartesian = tau @ lat
         A = np.zeros((len(k), 3, J, J), dtype=complex)     # Cartesian components
         curl = np.zeros((len(k), 3, 3, J, J), dtype=complex)  # Cartesian, (mu, nu)
-        for R, raw in model._pos_r.items():
-            partner = model._pos_r[tuple(-x for x in R)]
-            X = 0.5 * (raw + partner.conj().transpose(0, 2, 1))  # Hermitian part
+        for R, X in zip(map(tuple, model.pos_r[0].tolist()), model.pos_r[1]):
+            X = X.copy()  # already Hermitian
             if R == (0, 0, 0):
                 for s in range(J):
                     X[:, s, s] -= tau_cartesian[s]               # X(0) = <0s|r - tau_s|0s>

@@ -97,7 +97,6 @@ __all__ = [
 # The three (k_i, k_j) planes; the dual index l of a curl component labels
 # the plane (l+1, l+2), i.e. curl[l] = Omega_{l+1, l+2}.
 _KK_PLANES = ((1, 2), (2, 0), (0, 1))
-_ZERO_R = (0, 0, 0)
 
 
 def _adjoint(matrix: np.ndarray) -> np.ndarray:
@@ -182,22 +181,21 @@ class Connection:
 def position_terms(model, dtype=np.complex64) -> PositionTerms:
     r"""Prepare ``X(R) = <0s| r - tau_s |Rt>`` and the curl weights, eqs (8), (9).
 
-    ``model`` is a PythTB model from ``axion_phonon.wannier`` (it carries A(R) in
-    ``_pos_r``).  Reads those position blocks, then:
+    ``model`` is a PythTB model from ``axion_phonon.wannier``: it carries A(R) as
+    ``model.pos_r = (R, A)``, already Hermitian (PythTB keeps the Hermitian part
+    ``[A(R) + A(-R)^dag]/2``) and divided by the Wigner-Seitz degeneracy.  This then:
 
-    * takes the Hermitian part, ``X(R) -> [X(R) + X(-R)^dag]/2``, and divides by
-      the Wigner-Seitz degeneracy (1 for a ``write_ndegen_applied`` run);
     * subtracts the nominal position from the ``R = 0`` diagonal, so the
       remainder is the *physical* offset of each Wannier centre from ``tau``;
     * forms the bond vectors ``b_st(R) = R + tau_t - tau_s`` and the curl weights
       ``i (b_mu X_nu - b_nu X_mu)`` for the three (k_i, k_j) planes.
 
-    This is the only function that touches PythTB's stored position data
-    (``_pos_r``, ``_ham_deg``); it does the same reads as PythTB's own external
-    curvature.  Call it once per structure and reuse the result across batches.
+    This is the only function that reads PythTB's position matrix; it builds the
+    same X as ``pythtb.external.relative_position_matrix``.  Call it once per
+    structure and reuse the result across batches.
     """
 
-    pos_r = getattr(model, "_pos_r", None)
+    pos_r = getattr(model, "pos_r", None)
     if pos_r is None:
         raise ValueError(
             "The model has no Wannier position matrix; build it with "
@@ -208,17 +206,11 @@ def position_terms(model, dtype=np.complex64) -> PositionTerms:
     tau_cartesian = tau @ lattice
     num_orbitals = len(tau)
 
-    R_keys = list(pos_r)
-    R = np.asarray(R_keys, dtype=int)
+    R = np.asarray(pos_r[0], dtype=int)
+    X = np.array(pos_r[1], dtype=complex)  # a copy: the R = 0 diagonal is changed below
     R_cartesian = R @ lattice
 
-    X = np.empty((len(R_keys), 3, num_orbitals, num_orbitals), dtype=complex)
-    for index, key in enumerate(R_keys):
-        partner = pos_r.get(tuple(-value for value in key), np.zeros_like(pos_r[key]))
-        X[index] = 0.5 * (pos_r[key] + np.conj(np.transpose(partner, (0, 2, 1))))
-        X[index] /= float(model._ham_deg.get(key, 1.0))
-
-    origin = [index for index, key in enumerate(R_keys) if key == _ZERO_R]
+    origin = np.flatnonzero((R == 0).all(axis=1))
     if len(origin) != 1:
         raise ValueError("The position matrix needs exactly one R = 0 block.")
     diagonal = np.arange(num_orbitals)

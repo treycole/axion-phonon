@@ -192,12 +192,9 @@ def tb_model(lattice: np.ndarray, tau: np.ndarray, H_R: dict, A_R: dict | None) 
         blocks.append(np.where(keep, H, 0))
         masks.append(keep)
     model._hops.set_rows(np.array(rows, int), np.array(blocks), np.array(masks))
-    if A_R is None:
-        return model
-    zero = np.zeros((J, J), complex)
-    model._ham_r = {R: H_R.get(R, zero) for R in A_R}
-    model._ham_deg = {R: 1 for R in A_R}
-    model._pos_r = {R: A_R[R] for R in sorted(A_R)}
+    if A_R is not None:
+        R = sorted(A_R)
+        model.set_position_matrix_r(np.array(R, int), np.array([A_R[key] for key in R]))
     return model
 
 
