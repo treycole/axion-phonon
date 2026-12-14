@@ -20,5 +20,5 @@ done
 fill $CODE/pipeline/dtheta.py $D/dtheta.py "CHUNKS=[$CHUNKS]"
 (cd $D && PYTHONPATH=$CODE $PY dtheta.py > dtheta.log 2>&1) || { cat $D/dtheta.log; die "dtheta.py"; }
 cat $D/dtheta.log
-echo "7_dtheta.sh $(date +%F\ %H:%M)" > $D/OK
+echo "07_dtheta.sh $(date +%F\ %H:%M)" > $D/OK
 echo "$(date +%F\ %H:%M) dtheta from $N_TASKS chunks: $(tail -1 $D/dtheta.log)" >> $D/NOTE

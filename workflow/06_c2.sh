@@ -1,6 +1,6 @@
 #!/bin/bash
 # Step 6: c2 density of a base/structure pair on a k list, as N_TASKS jobs (qsub -v TASK=i, no array job). Run on the
-# login node; wait for windows/<window>/dtheta_<structure>/c2/OK_1 .. OK_<N_TASKS>, then run 7_dtheta.sh. Running it
+# login node; wait for windows/<window>/dtheta_<structure>/c2/OK_1 .. OK_<N_TASKS>, then run 07_dtheta.sh. Running it
 # again submits only the tasks that have neither OK_i nor a job in flight (a failed task is resubmitted).
 #   k list  the tube list of axion_phonon.tube (written once per pair folder): an NK_T x NK_T grid in each of N3
 #           planes, refined M x M within HALF cells of the small-gap line. HALF = -1 and M = 1, N3 = NK_T: the plain

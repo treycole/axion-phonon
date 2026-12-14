@@ -1,4 +1,6 @@
-# pipeline/
+# Workflow
+
+Run the numbered scripts in order. The historical cluster bundle still uses the directory name `pipeline/` internally. The local source lives here. See [the production settings](../config/) for the selections used in the analysis. The shell scripts do not read those TOML files.
 
 One script per step of the calculation, the same for every structure (`notes/restructure/design.md` §2, §5). Each
 `<n>_<step>.sh` runs on the cluster login node: set the settings block at its top (the structure folder first), run
@@ -7,13 +9,13 @@ are `OK` and their jobs have left the queue. Nothing is ever queued behind anoth
 
 | step | script | folder it writes | reads | job |
 |---|---|---|---|---|
-| 1 | `1_scf.sh` | `dft/<structure>/scf/` | `scf/<prefix>.scf.in` (you write it) | pw.x |
-| 2 | `2_nscf.sh` | `dft/<structure>/nscf_k<N>/` | step 1; the base's `nscf_k<N>/<prefix>.nscf.in` (you write it once) | pw.x -nk |
-| 3 | `3_pw2wannier.sh` | `dft/<structure>/pw2wannier_k<N>/` | step 2; the base's `pw2wannier_k<N>/<prefix>.win` (you write it once) | pw2wannier90.x |
-| 4 | `4_overlap.sh` | `dft/<structure>/overlap_k<N>/` | step 2 of the structure and of the base (displaced structures only) | `overlap.py` |
-| 5 | `5_wannier.sh` | `windows/<window>_k<N>/<structure>/` | step 3; displaced: step 4 and the base's step 5 | `mode_amn.py`, wannier90.x |
-| 6 | `6_c2.sh` | `windows/<window>_k<N>/dtheta_<structure>/c2/` | step 5 of the structure and of the base | `c2.py` × N_TASKS |
-| 7 | `7_dtheta.sh` | `windows/<window>_k<N>/dtheta_<structure>/` | every step-6 task | `dtheta.py`, on the login node |
+| 1 | `01_scf.sh` | `dft/<structure>/scf/` | `scf/<prefix>.scf.in` (you write it) | pw.x |
+| 2 | `02_nscf.sh` | `dft/<structure>/nscf_k<N>/` | step 1; the base's `nscf_k<N>/<prefix>.nscf.in` (you write it once) | pw.x -nk |
+| 3 | `03_pw2wannier.sh` | `dft/<structure>/pw2wannier_k<N>/` | step 2; the base's `pw2wannier_k<N>/<prefix>.win` (you write it once) | pw2wannier90.x |
+| 4 | `04_overlap.sh` | `dft/<structure>/overlap_k<N>/` | step 2 of the structure and of the base (displaced structures only) | `overlap.py` |
+| 5 | `05_wannier.sh` | `windows/<window>_k<N>/<structure>/` | step 3; displaced: step 4 and the base's step 5 | `mode_amn.py`, wannier90.x |
+| 6 | `06_c2.sh` | `windows/<window>_k<N>/dtheta_<structure>/c2/` | step 5 of the structure and of the base | `c2.py` × N_TASKS |
+| 7 | `07_dtheta.sh` | `windows/<window>_k<N>/dtheta_<structure>/` | every step-6 task | `dtheta.py`, on the login node |
 | – | `cs_theta.sh`, `cs_theta_sum.sh` | `windows/<window>_k<N>/dtheta_<structure>/cs/` | step 5 of the structure and of the base | `cs_theta.py` × N_TASKS; `cs_theta_sum.py` on the login node |
 | – | `dfpt.sh` | `dft/<structure>/ph/` | step 1; `ph/<prefix>.ph.in` (you write it) | pw.x (the SCF again, with wavefunctions), ph.x |
 
