@@ -22,7 +22,7 @@ software readme.
 
 - When a file is stale in the cluster, and has large size, delete it. If we don't need it, we don't need to keep it. The cluster should be at less the 2 TB of data.
 - We need one good DFT run per structure (undistorted and each distortion from the phonon modes for MBT and YIO). Its NSCF folder keeps one untarred `tmp/<prefix>.save` (for pw2wannier90 and the PAW overlaps of step 4), no `tmp.tar.gz` (agreed 2026-10-29). There should be one .mmn per DFT run and mesh, since it doesn't depend on trial wave functions. Extra copies of these files should not be kept around.
-- New runs go through `analysis/pipeline/` (one script per step, `analysis/pipeline/README.md`): run a step on the login node, wait for `OK` in its folder, run the next. Nothing is queued behind a step that has not succeeded.
+- New runs go through `workflow/` (one script per step, `workflow/README.md`): run a step on the login node, wait for `OK` in its folder, run the next. Nothing is queued behind a step that has not succeeded.
 - Be sure that we are using the correct versions of Quantum ESPRESSO and Wannier90. The cluster has a few different versions of QE and Wannier90, and we need to be sure that we are using the correct ones. The correct versions are:
   - Quantum ESPRESSO 7.6.0 develop with every fix found here: new_ns_nc (#7), PAW `v_rad` initialization (#12, upstream), PAW segni/`lsign` (#16), `irreducible_BZ` time-reversal unfold (#19). Cluster `~/q-e-kfix`, pw.x md5 **`db4b99b4`**, branch `production/axion-phonon` (fa9b19c8f) in `~/Repos/q-e` and on the GitLab fork. All new runs, MnBi2Te4 and Y2Ir2O7 (since 2026-10-11). The previous binary `e270b05b` (`~/q-e-segnifix`) gives identical k lists for YIO and the MBT base, so runs made with it stay valid, except MBT T2⁻ modes (#19).
   - Wannier90 4.0.3 (develop v4.0.1-160-gc4a924a5): cluster `~/wannier90-dev`, wannier90.x md5 **`26c8b506`**; every
@@ -63,21 +63,21 @@ Read in this order before touching code on an unfamiliar part of this repo:
 2. **[`notes/code.md`](notes/code.md)** — the code: `axion_phonon/` in run order (`io/` reads files into arrays;
    `paw/` the mode `.amn`; `wannier.py` H(R), A(R), the shared fold → PythTB models; `curvature.py` Omega;
    `axion.py` β terms and c2; `tube.py` the k list; `chern_simons.py` the 3-form check), a function ↔ equation
-   table, and `analysis/pipeline/` (the cluster steps).
+   table, and `workflow/` (the cluster steps).
 3. **[`tests/README.md`](tests/README.md)** — the test suite (pytest): `axion_phonon` unit tests and checks of the
    production results (symmetry, k convergence). The older check suite, which runs only on `archive/code`, is
    [`archive/validation/README.md`](archive/validation/README.md).
    Every check there is a Jupyter notebook (`.ipynb`), run cell-by-cell with the
    `axion` conda kernel; `RUN_COMPUTATION = False` (default) reloads the last
    saved run from `results/<check>/` instead of recomputing.
-4. **The user's conventions** (`analysis/pipeline/README.md`, `analysis/`): every script and
+4. **The user's conventions** (`workflow/README.md`, `analysis/`): every script and
    notebook starts with a settings block of plain variables (full paths into
    `data/`, n_occ, amplitude, options with their choices listed), and there are no
    command-line flags or automatic run detection. Derive a path only when it is
    always predictable (`<run>/jaemo/`, `<scf>/<prefix>.scf.out`, the output
    `nk_sweep_*` folder). Some run folders carry a plain-text `NOTE`.
 
-`axion_phonon/` (production code), `analysis/pipeline/` (the cluster steps), `analysis/` (one notebook per task;
+`axion_phonon/` (production code), `workflow/` (the cluster steps), `analysis/` (one notebook per task;
 `analysis/figures/` the paper figures, `analysis/{yio,mbt}/` per material, `analysis/validation/` dated studies),
 `notes/qe_patches/` and `notes/upstream/patches/` (the QE patches),
 `archive/` (the old `modules/`, `wannier/`, `run_axion.py`, the dated `diagnostics/`; README there), `data/`
@@ -89,7 +89,7 @@ setup; `notes/meetings/`), `paper/` (the writeup: `draft/main_draft.tex`, figure
 
 Use the `axion` conda env (`conda activate axion`) for everything that
 touches Wannier data — it has pythtb on the **`external`** branch (needed for
-`W90.pos_r`/`_pos_r`; `main` and other topic branches raise `no '_pos_r'`),
+`TBModel.set_position_matrix_r` / `pos_r`; `main` and other topic branches lack them),
 plus scipy, matplotlib, nbformat/nbclient/nbconvert. `tests/unit`
 (pytest) is the only part of this repo that doesn't need it.
 

@@ -5,7 +5,7 @@ of Tr[ΩΩ] on Wannier-interpolated DFT Hamiltonians, for two magnetic insulator
 - **MnBi₂Te₄** (θ = π), zone-boundary T₂⁻ modes;
 - **Y₂Ir₂O₇** (θ = 0, AIAO), zone-centre Γ₂⁻ (A₂ᵤ) modes.
 
-The paper draft is [`../paper/draft/main_draft.tex`](../paper/draft/main_draft.tex) (how to compile: [`../paper/README.md`](../paper/README.md)).
+The paper draft is [`../paper/draft/main_draft.tex`](../paper/draft/main_draft.tex).
 **To reproduce any figure, table or number of the paper, start at [`../REPRODUCE.md`](../REPRODUCE.md).** The motivation is
 David's 2024 proposal, [`../README.md`](../README.md). The history of everything below, up to 2026-11-02, is in
 [`log/2026-11-03_status_through_11-02.md`](log/2026-11-03_status_through_11-02.md).
@@ -24,8 +24,8 @@ production data; Figs. 2 (selection rules), 4 (workflow) and 8 (detection) are s
 `TBD` in the draft: the Zenodo DOI.
 
 **Running (11-03/04):**
-- The Y₂Ir₂O₇ U scan (`../data/Y2Ir2O7/studies/u_scan/README.md`): θ′ of pattern 3 against the gap at U = 2.75, 2.50,
-  2.25, 2.00 eV. U = 2.75: c₂ (221057-60); U = 2.50: pw2wannier90 and the pattern-3 NSCF.
+- The Y₂Ir₂O₇ U scan (`../data/Y2Ir2O7/studies/u_scan/README.md`): **stopped 11-05, left out of the paper** (user).
+  U = 2.75, 2.50 done (θ′ falls as the gap closes); U = 2.25 and 2.00 cancelled; the scan's `.mmn` files deleted.
 - Model convergence (decided 11-03, after the MnBi₂Te₄ window spread): MnBi₂Te₄ production window on the 10³ Wannier
   mesh; larger trial sets for both materials (Y₂Ir₂O₇ `Yd`, 216 WFs; MnBi₂Te₄ a probe set first); projectability of
   the production sets. Status rows in `../RESULTS.md`.
@@ -45,9 +45,15 @@ in `dft/`.
 - **Fixed embedding τ:** shared across base and displaced structure, pinned to the atoms (`wannier.pair_models`).
 - **Trial functions of a displaced structure:** the base's Wannier functions through the PAW overlaps of step 4.
 - **SCF conv_thr 1e-10** for every structure ([conv_thr for dθ](log/2026-10-17_yio_amplitude_series.md)).
-- **Per material:** [`../analysis/mbt/MnBi2Te4.md`](../analysis/mbt/MnBi2Te4.md), [`../analysis/yio/Y2Ir2O7.md`](../analysis/yio/Y2Ir2O7.md) (setup), and the data READMEs [`../data/MnBi2Te4/README.md`](../data/MnBi2Te4/README.md), [`../data/Y2Ir2O7/README.md`](../data/Y2Ir2O7/README.md) (every run).
+- **Per material:** [`../docs/calculations/MnBi2Te4.md`](../docs/calculations/MnBi2Te4.md), [`../docs/calculations/Y2Ir2O7.md`](../docs/calculations/Y2Ir2O7.md) (setup), and the data READMEs [`../data/MnBi2Te4/README.md`](../data/MnBi2Te4/README.md), [`../data/Y2Ir2O7/README.md`](../data/Y2Ir2O7/README.md) (every run).
 
 ## Open
+
+**Microscopic mechanism (12-08):** MBT Te1 internal-manifold diagnostic completed on the production tube.
+Nearest 2 occupied + 2 empty bands reproduce only 4.17% of the signed internal response and fail its hotspot;
+16+16 gives 99.85% with 3.16% spatial L1 error. This is a restriction of the full-model connection, not a
+downfolded Hamiltonian. YIO comparison and restricted-integrand mesh convergence remain open. See
+[`log/2026-12-08_mbt_internal_manifold.md`](log/2026-12-08_mbt_internal_manifold.md).
 
 1. **Paper:** Figs. 2, 4, 8; the Zenodo deposit (DOI); the U-scan result for the "proximity to band inversion" paragraph.
 2. **Upstream:** drafts in [`upstream/`](upstream/README.md) (QE patches for bugs #7, #16, #19); merge requests not opened.
@@ -59,7 +65,7 @@ in `dft/`.
 | this file | current status | rewritten at each meeting |
 | [`theory/`](theory/) | [`derivation.md`](theory/derivation.md) (**canonical**); [`paw_overlap.md`](theory/paw_overlap.md) (the cross-structure PAW overlap of pipeline step 4); [`decomposition.md`](theory/decomposition.md) (symbol map, the two silent failures, the 13-point validation checklist); [`external_terms.md`](theory/external_terms.md); [`wannier_external_omega_derivation.md`](theory/wannier_external_omega_derivation.md) (checks the code against David & Ivo's notes); [`rigid_shift.md`](theory/rigid_shift.md); [`axion_selection_rules.md`](theory/axion_selection_rules.md) (which phonons and magnons move θ; computed) | living |
 | [`code.md`](code.md) | the three code stages, function ↔ equation table | living |
-| `../analysis/{mbt,yio}/*.md` | per-material setup: structure, irreps, Wannier set (moved from `notes/materials/`) | living |
+| `../docs/calculations/*.md` | per-material setup: structure, irreps, Wannier set (moved from `notes/materials/`) | living |
 | [`howto/`](howto/) | cluster use, QE/Wannier90 builds, rigid-shift commands, magnetic symmetry by hand (Bilbao) | living |
 | [`bugs/`](bugs/README.md) | one file per bug (#1-#23), status table in its README | updated when status changes |
 | [`upstream/`](upstream/README.md) | drafts of the bug reports and merge requests for QE, Wannier90, PythTB | drafts |

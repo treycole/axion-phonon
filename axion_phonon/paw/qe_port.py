@@ -13,7 +13,7 @@ Every function reproduces a QE routine, named in its docstring:
 - q_ij as ``compute_qqr`` at q = 0 (the L = 0 augmentation integral), rotated to qq_so with ``fcoef``
   (``init_us_1``, ``transform_qq_so``) for spin-orbit species;
 - S applied as ``s_psi_nc`` (``PAWSystem.augmentation``).
-Check: QE's own wavefunctions come out S-orthonormal to ~1e-14 (``analysis/pipeline/overlap.py`` prints it).
+Check: QE's own wavefunctions come out S-orthonormal to ~1e-14 (``workflow/overlap.py`` prints it).
 The overlap between two structures, which QE never computes, is ``cross_structure.py``.
 Units: bohr, bohr^-1. Inputs come from ``axion_phonon/io/qe.py`` (wavefunctions, structure, UPFs).
 """

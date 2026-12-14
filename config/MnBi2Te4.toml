@@ -1,0 +1,31 @@
+[material]
+formula = "MnBi2Te4"
+magnetic_order = "A-type AFM"
+functional = "LDA+U"
+U = 4.0
+spin_orbit = true
+
+[wannier]
+mesh = [8, 8, 8]
+num_bands = 240
+num_wann = 116
+num_occ = 82
+frozen_window = [-7.0, 10.962]
+outer_window = [-7.0, 12.810]
+window_id = "f10.962_w12.810_k8"
+
+[wannier.projections]
+Mn = ["d"]
+Bi = ["s", "p"]
+Te = ["s", "p"]
+
+[displacements]
+irrep = "T2-"
+patterns = ["2 Mn", "4 Bi", "4 Te1", "4 Te2"]
+response_amplitudes = [[0.01], [0.01], [0.01, 0.03], [0.01]]
+force_amplitude = 0.03
+force_series = [0.01, 0.02, 0.03, 0.05]
+
+[integration]
+method = "tube"
+grid = [16, 4, 3, 8]

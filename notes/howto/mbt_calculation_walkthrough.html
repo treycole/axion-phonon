@@ -82,17 +82,17 @@ footer { color: var(--muted); font-size: .82rem; }
     <div class="tablewrap"><table>
       <thead><tr><th>step</th><th>folder (cluster and data/, same tree)</th><th>pipeline script</th></tr></thead>
       <tbody>
-        <tr><td>1</td><td><code>dft/&lt;structure&gt;/scf/</code></td><td><code>1_scf.sh</code></td></tr>
-        <tr><td>2</td><td><code>dft/&lt;structure&gt;/nscf_k8/</code></td><td><code>2_nscf.sh</code></td></tr>
-        <tr><td>3</td><td><code>dft/&lt;structure&gt;/pw2wannier_k8/</code></td><td><code>3_pw2wannier.sh</code></td></tr>
-        <tr><td>4</td><td><code>dft/&lt;structure&gt;/overlap_k8/</code></td><td><code>4_overlap.sh</code></td></tr>
-        <tr><td>5</td><td><code>windows/&lt;window&gt;_k8/base/</code> and <code>…/&lt;structure&gt;/</code></td><td><code>5_wannier.sh</code></td></tr>
-        <tr><td>6</td><td><code>windows/&lt;window&gt;_k8/dtheta_&lt;structure&gt;/c2/out_1 … out_10</code></td><td><code>6_c2.sh</code></td></tr>
-        <tr><td>7</td><td><code>windows/&lt;window&gt;_k8/dtheta_&lt;structure&gt;/</code> (dtheta.log)</td><td><code>7_dtheta.sh</code></td></tr>
+        <tr><td>1</td><td><code>dft/&lt;structure&gt;/scf/</code></td><td><code>01_scf.sh</code></td></tr>
+        <tr><td>2</td><td><code>dft/&lt;structure&gt;/nscf_k8/</code></td><td><code>02_nscf.sh</code></td></tr>
+        <tr><td>3</td><td><code>dft/&lt;structure&gt;/pw2wannier_k8/</code></td><td><code>03_pw2wannier.sh</code></td></tr>
+        <tr><td>4</td><td><code>dft/&lt;structure&gt;/overlap_k8/</code></td><td><code>04_overlap.sh</code></td></tr>
+        <tr><td>5</td><td><code>windows/&lt;window&gt;_k8/base/</code> and <code>…/&lt;structure&gt;/</code></td><td><code>05_wannier.sh</code></td></tr>
+        <tr><td>6</td><td><code>windows/&lt;window&gt;_k8/dtheta_&lt;structure&gt;/c2/out_1 … out_10</code></td><td><code>06_c2.sh</code></td></tr>
+        <tr><td>7</td><td><code>windows/&lt;window&gt;_k8/dtheta_&lt;structure&gt;/</code> (dtheta.log)</td><td><code>07_dtheta.sh</code></td></tr>
       </tbody>
     </table></div>
     <p>Each step folder holds the inputs, <code>NOTE</code> (what, when, job number), <code>OK</code> (job number) and
-      <code>out/</code> (everything the job produced). The pipeline scripts are in <code>analysis/pipeline/</code>; the
+      <code>out/</code> (everything the job produced). The pipeline scripts are in <code>workflow/</code>; the
       cluster copy is <code>/mnt/wkdk/bc889/axion/code/2026-10-29/pipeline/</code>.</p>
   </section>
 
@@ -100,7 +100,7 @@ footer { color: var(--muted); font-size: .82rem; }
     <h2>How every step is run</h2>
     <ol>
       <li><span class="where login">login node</span> Edit the settings block at the top of the step script (structure,
-        mesh, window), run it with <code>bash 5_wannier.sh</code>.</li>
+        mesh, window), run it with <code>bash 05_wannier.sh</code>.</li>
       <li>The script checks: the binaries' md5 (pw.x db4b99b4, pw2wannier90.x 8f5368ba, wannier90.x 26c8b506), the
         pseudopotentials and the code; that the steps it needs have <code>OK</code> and have left the queue; the inputs
         (k counts, window edges). Any failure stops it before anything is submitted.</li>
@@ -184,7 +184,7 @@ ok</code></pre>
   <section class="step">
     <div class="step-head"><span class="n">4</span><h2>PAW overlaps between the displaced structure and the base</h2><span class="where cluster">cluster job</span><span class="where">displaced structures only</span></div>
     <dl class="facts">
-      <dt>Code</dt><dd>Ours: <code>analysis/pipeline/overlap.py</code>, calling <code>axion_phonon.paw</code> (readers in <code>axion_phonon.io.qe</code>)</dd>
+      <dt>Code</dt><dd>Ours: <code>workflow/overlap.py</code>, calling <code>axion_phonon.paw</code> (readers in <code>axion_phonon.io.qe</code>)</dd>
       <dt>What</dt><dd>O<sub>mn</sub>(k) = ⟨ψ<sup>structure</sup><sub>mk</sub>|S|ψ<sup>base</sup><sub>nk</sub>⟩, a 240 × 240 matrix at each of the 512 k</dd>
       <dt>Why</dt><dd>The displaced structure's Wannier functions are built from the base's Wannier functions as trial orbitals, unshifted. Then the two Wannier gauges match and the parametric connection Λ vanishes exactly at O(Q), so the frozen-gauge c₂ (step 6) is exact. Projecting needs this overlap between two different crystals. With PAW the inner product carries the metric S = 1 + Σ |β⟩ q ⟨β| on each structure's own atoms; the old Julia code left S out (bug #23)</dd>
       <dt>Output</dt><dd><code>overlap_k8/out/chunks/chunk_0000.npz … chunk_0007.npz</code>: each holds its k points, their k vectors and O</dd>
@@ -209,7 +209,7 @@ ok</code></pre>
       <dt>Login node</dt><dd>Set dis_froz_max and dis_win_max in the <code>.win</code>; check that both edges are at least 5 meV from every NSCF eigenvalue at every k, and that the displaced structure has the same number of bands below each edge at every k as the base (else one structure's Wannier functions would be built from a different set of states)</dd>
       <dt>Program</dt><dd>wannier90.x 4.0.3 (26c8b506), one process (<code>mpirun -np 1</code>), projection only: num_iter = 0, dis_num_iter = 0</dd>
       <dt>What</dt><dd>From the 240 bands, the 116-dimensional subspace and its 116 Wannier functions: V(k) = U<sub>dis</sub>(k) U(k), 240 × 116 at each k. The frozen window (below dis_froz_max) is kept exactly; above it, up to dis_win_max, the states are chosen by projection on the trial orbitals</dd>
-      <dt>Trial orbitals</dt><dd>Base: the atomic orbitals (the <code>.amn</code> from step 3). Displaced structure: the base's Wannier functions for the same window, A(k) = O(k) V<sub>base</sub>(k) (<code>analysis/pipeline/mode_amn.py</code>, from step 4 and the base's <code>.chk</code>)</dd>
+      <dt>Trial orbitals</dt><dd>Base: the atomic orbitals (the <code>.amn</code> from step 3). Displaced structure: the base's Wannier functions for the same window, A(k) = O(k) V<sub>base</sub>(k) (<code>workflow/mode_amn.py</code>, from step 4 and the base's <code>.chk</code>)</dd>
       <dt>Output</dt><dd><code>windows/&lt;window&gt;_k8/&lt;structure&gt;/out/MnBi2Te4.chk</code> (V(k), the overlaps M rotated to the Wannier gauge, the centres), <code>.wout</code>, and the <code>.eig</code>, <code>.win</code>, <code>.nnkp</code> step 6 reads</dd>
       <dt>Resources</dt><dd>8 cores reserved for memory (28.8 GB); base 21 min, pattern 3 44 min (the <code>.amn</code> step adds ~20 min)</dd>
     </dl>
@@ -228,7 +228,7 @@ ok</code></pre>
     <div class="step-head"><span class="n">6</span><h2>c₂: the axion-response density on the tube k points</h2><span class="where login">login node</span><span class="where cluster">10 cluster jobs</span></div>
     <dl class="facts">
       <dt>Login node</dt><dd>Write the k list (<code>axion_phonon.tube.klist(16, 4, 3, 8)</code>, 7,928 points) and <code>c2.py</code> with the settings (n_occ = 82, Q = 0.01 Å); submit 10 jobs with <code>qsub -v TASK=1</code> … <code>TASK=10</code></dd>
-      <dt>Code</dt><dd>Ours: <code>analysis/pipeline/c2.py</code> → <code>axion_phonon.io.wannier90</code>, <code>.wannier</code>, <code>.curvature</code>, <code>.axion</code></dd>
+      <dt>Code</dt><dd>Ours: <code>workflow/c2.py</code> → <code>axion_phonon.io.wannier90</code>, <code>.wannier</code>, <code>.curvature</code>, <code>.axion</code></dd>
       <dt>Output</dt><dd><code>dtheta_&lt;structure&gt;/c2/out_&lt;task&gt;/chunks/chunk_&lt;task-1&gt;.npz</code>: the task's k indices, c₂ at both ends, the direct gap</dd>
       <dt>Resources</dt><dd>8 cores each; 218727: 793 k in 27 min, of which ~3 min building the models</dd>
     </dl>
@@ -259,7 +259,7 @@ ok    # -&gt; c2/OK_&lt;TASK&gt;</code></pre>
   <section class="step">
     <div class="step-head"><span class="n">7</span><h2>The sum: ∂θ/∂Q</h2><span class="where login">login node</span></div>
     <dl class="facts">
-      <dt>Code</dt><dd><code>analysis/pipeline/dtheta.py</code> → <code>axion_phonon.tube.integrate</code>; run by <code>7_dtheta.sh</code> once all 10 tasks are OK (seconds)</dd>
+      <dt>Code</dt><dd><code>workflow/dtheta.py</code> → <code>axion_phonon.tube.integrate</code>; run by <code>07_dtheta.sh</code> once all 10 tasks are OK (seconds)</dd>
       <dt>What</dt><dd>Put the 10 chunks together (each k exactly once), then ∂θ/∂Q = (1/N₃) Σ<sub>planes</sub> [Σ<sub>coarse</sub> c₂ h² + Σ<sub>refined</sub> c₂ (h/m)²], h = 1/16, for each refinement level m = 1, 2, 4 and plane count 8, 4, 2: a convergence table at both ends</dd>
       <dt>Output</dt><dd><code>dtheta_&lt;structure&gt;/dtheta.log</code> (the table; the answer is the m = 4, 8-plane entry), <code>c2.npz</code> (c₂ at every k, kept for the figures), <code>dtheta.npz</code></dd>
     </dl>
@@ -304,5 +304,5 @@ m=4        6.43227     6.77676     6.63165      &lt;- ∂θ/∂Q = 6.43227 rad/�
     </table></div>
   </section>
 
-  <footer>Sources: the job logs on the cluster (run times, cores, memory), <code>analysis/pipeline/</code>, <code>axion_phonon/</code>, <code>data/MnBi2Te4/README.md</code>.</footer>
+  <footer>Sources: the job logs on the cluster (run times, cores, memory), <code>workflow/</code>, <code>axion_phonon/</code>, <code>data/MnBi2Te4/README.md</code>.</footer>
 </main>

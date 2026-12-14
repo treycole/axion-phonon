@@ -42,7 +42,9 @@ c2_base = axion.c2_density(curvature.omega(curvature.connection(fb, 82, beta)))
 `pipeline/c2.py` is exactly this on a slice of the k list; `pipeline/dtheta.py` integrates. For one run alone (bands,
 parities): `wannier.run_model(wannier90.read_run(folder, prefix, overlaps=False), pin=True)`.
 
-## `wannier.py` (seven functions; replaces most of the 3,000 lines of the old `wannier/`)
+## `wannier.py` and PythTB
+
+In the current checkout PythTB owns checkpoint parsing, the first four operations below, and model assembly. The project re-exports the low-level functions for older notebooks and chooses the shared sites. See `pythtb.w90` and `W90.from_checkpoint`. The frozen cluster bundle retains the original project implementation.
 
 | function | does |
 |---|---|
@@ -51,7 +53,7 @@ parities): `wannier.run_model(wannier90.read_run(folder, prefix, overlaps=False)
 | `fold(matrices, lattice, positions, mp_grid)` | each (i, j) entry to its nearest image of R + τ_j − τ_i, ties (≤ 5e-3 Å) split equally |
 | `position_matrix_R(M, ...)` | A(R) by Wannier90's transl_inv_full formula per b, folded on the same positions |
 | `pin_to_atoms(centres, atoms, lattice)` | each centre → its nearest atom (bug #21) |
-| `tb_model(lattice, tau, H_R, A_R)` | the PythTB model (hoppings, `_pos_r`); checks R ↔ −R closure and A(R) = A(−R)† |
+| `tb_model(lattice, tau, H_R, A_R)` | the PythTB model (hoppings, and A(R) through `TBModel.set_position_matrix_r`); checks R ↔ −R closure and A(R) = A(−R)† |
 | `pair_models(base, mode)` | both models on the base's pinned positions, one τ for both |
 
 ## `curvature.py` (seven functions)

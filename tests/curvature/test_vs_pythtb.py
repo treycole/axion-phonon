@@ -2,8 +2,8 @@
 analysis/validation/external_curvature/check_vs_pythtb.ipynb, the old suite's primary gate).
 
 - k-k block: omega_cross + omega_external (axion_phonon.curvature) equals PythTB's own per-k implementation,
-  berry_curvature(include_external=True) - (include_external=False), itself validated against postw90's J0 + J1;
-  the internal part equals PythTB's include_external=False. MnBi2Te4 and Y2Ir2O7 bases, non-Abelian (full
+  berry_curvature(parts=True)["cross"] + ["external"], itself validated against postw90's J0 + J1;
+  the internal part equals PythTB's ["internal"]. MnBi2Te4 and Y2Ir2O7 bases, non-Abelian (full
   n_occ x n_occ matrices: the MnBi2Te4 trace is zero by PT, the matrices are not).
 - mixed k-beta block (no published implementation to compare with): on the MnBi2Te4 base/pattern-3 pair with a
   nonzero A_beta = i Lambda, the 4x4 assembly keeps the k-k block unchanged and its (l, beta) entries equal a
@@ -35,12 +35,12 @@ def base(request):
 def test_k_k_block_vs_pythtb(base):
     model, n_occ = base
     occ = np.arange(n_occ)
-    ref_tot = model.berry_curvature(K_TEST, occ_idxs=occ, non_abelian=True, include_external=True)
-    ref_int = model.berry_curvature(K_TEST, occ_idxs=occ, non_abelian=True, include_external=False)
+    ref = model.berry_curvature(K_TEST, occ_idxs=occ, non_abelian=True, parts=True)
+    ref_int, ref_tot = ref["internal"], sum(ref.values())
     c = curvature.connection(curvature.fields(model, curvature.position_terms(model, dtype=np.complex128), K_TEST), n_occ)
     internal, ext = curvature.omega_internal(c), curvature.omega_cross(c) + curvature.omega_external(c)
     scale = np.abs(ref_tot).max()
-    assert np.abs(internal - ref_int).max() < VS_PYTHTB * scale, "internal part != PythTB include_external=False"
+    assert np.abs(internal - ref_int).max() < VS_PYTHTB * scale, "internal part != PythTB's internal part"
     err = np.abs(ext - (ref_tot - ref_int)).max()
     assert err < VS_PYTHTB * scale, f"cross + external vs PythTB: {err:.2e} (scale {scale:.2e})"
 
@@ -79,3 +79,25 @@ def test_mixed_block_by_hand(mbt_pair):
         pure = mixed_curl[i] - 1j * (a_vv[i] @ a_vv[3] - a_vv[3] @ a_vv[i])
         assert np.abs(ext4[i, 3] - (cross + pure)).max() < HAND * scale, f"(k_{i}, beta) entry != hand assembly"
     assert np.abs(ext4 - np.conj(np.swapaxes(ext4, -1, -2))).max() < HAND * scale, "curvature blocks not Hermitian"
+
+
+def test_frozen_pair_vs_reference(mbt_pair):
+    """Compare all four directions using invariant products in independent eigenframes."""
+    from axion_phonon.curvature import pair_curvature
+    base, mode = mbt_pair["base_model"], mbt_pair["mode_model"]
+    n, q = mbt_pair["n_occ"], mbt_pair["dbeta"]
+    k = np.array([[0, 0, 0], [.5, .515625, .5], [.13, .37, .22]])
+    fields = [curvature.fields(m, curvature.position_terms(m, dtype=complex), k) for m in (base, mode)]
+    beta = axion.beta_terms(*fields, q)
+    for end, f in enumerate(fields):
+        c = curvature.connection(f, n, beta)
+        expected = [curvature.omega_internal(c), curvature.omega_cross(c), curvature.omega_external(c)]
+        parts = pair_curvature(base, mode, k, n, q, endpoint=end, parts=True)
+        actual = [parts[key] for key in ("internal", "cross", "external")]
+        for i in range(3):
+            for j in range(i, 3):
+                def products(blocks):
+                    return np.einsum("abkmn,cdknm->abcdk", blocks[i], blocks[j])
+                np.testing.assert_allclose(products(actual), products(expected), atol=1e-7, rtol=1e-7)
+        np.testing.assert_allclose(axion.c2_density(sum(actual)), axion.c2_density(sum(expected)),
+                                   atol=1e-8, rtol=1e-8)
