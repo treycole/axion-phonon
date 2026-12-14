@@ -525,170 +525,159 @@ d_{\mu,cv}=\frac{[\bar U^\dagger(\partial_\mu\Hb)U]_{cv}}{E_v-E_c},\qquad a_\mu=
 \end{gather}
 The internal part depends only on the Wannier-interpolated tight-binding Hamiltonian alone and reduces to the familiar non-Abelian Kubo formula. The external part depends solely on the off-diagonal terms of the position matrix. The cross part mixes the two. Each part is a $N_{occ} \times N_{occ}$ Hermitian matrix that transforms covariantly under a change of basis of the occupied states, but only their sum is independent of the particular choice of Wannier space. Two limits bracket the decomposition: an occupied-only Wannier set ($J=N_{occ}$) has $\bar{U}$ empty and gives pure external curvature, while point-like orbitals at their reference positions ($\Ab = 0$) give pure internal curvature. Traced over bands, \eq{split} reduces to the decomposition of Ref.~\cite{wang2006abinitio}. The full matrix-valued curvature, including the external contributions, also appears in the Wannier-interpolation formalism of Liu \emph{et al.}~\cite{liu2023covariant}.
 
-\subsection{The phonon direction and the projection gauge}
-\label{sec:phonon-direction}
-
-The extension of the Wannier-interpolation formalism
-to the phonon direction requires derivatives of both
-the Hamiltonian and the Wannier-gauge Berry
-connection with respect to the displacement
-amplitude $Q$. In addition, the variation of the
-Wannier basis introduces the connection
-\begin{equation}
-    (\mathbb A_Q)_{st}
-    =
-    i\langle u_s^{\rm W}|
-    \partial_Q u_t^{\rm W}\rangle .
-    \label{eq:wannier-phonon-connection}
-\end{equation}
-Unlike the momentum derivatives, these quantities
-cannot be obtained directly from a single set of
-Wannier matrix elements.
-
-To evaluate the response, we construct Wannier
-representations of the electronic structure at the
-reference configuration and at a configuration
-displaced by a small amplitude $\Delta Q$.
-The relative gauge of the two Wannier bases must
-be specified, since finite differences between
-independently chosen Wannier gauges would contain
-contributions from the change of gauge.
-
-We address this problem by using the Wannier
-functions of the reference structure as the trial
-functions for the displaced structure.
-Let $\hat P_{\rm W}(\mathbf k,Q)$ denote the projector
-onto the Wannier subspace at displacement $Q$.
-Suppressing the $\mathbf k$ dependence, we define
-the projected states
-\begin{equation}
-    |\phi_s(Q)\rangle
-    =
-    \hat P_{\rm W}(Q)|u_s^{\rm W}(0)\rangle
-\end{equation}
-and construct an orthonormal basis by symmetric
-orthonormalization,
-\begin{equation}
-    |u_s^{\rm W}(Q)\rangle
-    =
-    \sum_t |\phi_t(Q)\rangle
-    [S(Q)^{-1/2}]_{ts},
-\end{equation}
-where
-$S_{st}(Q)=\langle\phi_s(Q)|\phi_t(Q)\rangle$.
-
-At the reference configuration, $S(0)=I$.
-Furthermore, differentiation of
-$\hat P_{\rm W}^2=\hat P_{\rm W}$ gives
-\begin{equation}
-    \hat P_{\rm W}
-    (\partial_Q\hat P_{\rm W})
-    \hat P_{\rm W}=0.
-\end{equation}
-It follows that $\partial_Q S=0$ at $Q=0$, and hence
-\begin{equation}
-    \left.
-    \langle u_s^{\rm W}|
-    \partial_Q u_t^{\rm W}\rangle
-    \right|_{Q=0}=0.
-\end{equation}
-Thus, in this projection gauge,
-\begin{equation}
-    \mathbb A_Q(\mathbf k,0)=0.
-    \label{eq:vanishing-phonon-connection}
-\end{equation}
-This condition does not imply that the Wannier
-functions are independent of $Q$, but rather that
-their first-order variation has no component
-within the reference Wannier subspace.
-
-The mixed curl of the Wannier-gauge connection
-therefore reduces at the reference configuration to
-\begin{equation}
-    \mathbb\Omega_{iQ}
-    =
-    \partial_i\mathbb A_Q
-    -
-    \partial_Q\mathbb A_i
-    =
-    -\partial_Q\mathbb A_i.
-\end{equation}
-The quantities entering the mixed Berry curvature
-can consequently be evaluated using finite
-differences,
-\begin{align}
-    \partial_Q H
-    &\simeq
-    \frac{H(\mathbf k,\Delta Q)
-    -H(\mathbf k,0)}{\Delta Q},\\
-    \partial_Q\mathbb A_i
-    &\simeq
-    \frac{\mathbb A_i(\mathbf k,\Delta Q)
-    -\mathbb A_i(\mathbf k,0)}{\Delta Q}.
-\end{align}
-In forming these differences, the nominal orbital
-positions $\boldsymbol\tau_s$ are held fixed.
-The physical displacement of the Wannier functions
-is therefore included through the variation of
-the position matrix elements rather than through
-a change of the nominal orbital positions.
-
-\subsection{Derivatives along the phonon direction}
+\subsection{The phonon direction}
 \seclab{phonon-direction}
 
-Along the phonon direction, $\lambda=Q_i$ is the amplitude of one basis pattern (\sref{notation}), and the derivative acts on the Wannier functions themselves rather than on a Bloch phase. The $\lambda$ derivatives $\partial_\lambda\Hb$ and $\partial_\lambda\Ab_\mu$ are finite differences between the Wannier models of the undistorted structure and of the structure displaced by $Q\mathbf v_i$. We hold the reference positions fixed, $\partial_\lambda\boldsymbol\tau_s=0$; the physical motion of the Wannier centers then enters through the position matrix rather than through $\boldsymbol\tau$.
-The connection along $\lambda$ and the mixed curl are 
+To calculate the axion response along a symmetry-adapted displacement pattern $\mathbf b_a$, we take the fourth coordinate in \eq{4curv-reduced} to be the displacement amplitude $\lambda=Q_a$, so that $\mathbf u=Q_a\mathbf b_a$. The mixed curvature $\BB_{\mu\lambda}$ is obtained from \eqr{split}{ingredients}, but now requires the Hamiltonian derivative $\partial_\lambda\Hb$, the Wannier-gauge connection along the phonon direction,
+\begin{equation}
+    \Ab_{\lambda,st}(\mathbf k)
+    =
+    i\langle u_s^W|\partial_\lambda u_t^W\rangle,
+    \eqlab{Alambda}
+\end{equation}
+and the mixed curl $\Omb_{\mu\lambda} =\partial_\mu\Ab_\lambda-\partial_\lambda\Ab_\mu$. Unlike momentum derivatives, which are obtained analytically from the Bloch sums, derivatives along $\lambda$ require information about the change of the Wannier representation under atomic displacement.
+
+We evaluate these derivatives using first-order finite differences between Wannier representations of the undistorted and displaced structures. Independently constructed Wannier functions may differ by arbitrary unitary rotations; to address this, we choose a projection gauge in which the Wannier functions of the undistorted structure serve as fixed trial functions for the displaced structure. No iterative disentanglement or maximal localization is performed after the initial projection, and the reference (undistorted) trial (Wannier) functions are held fixed as the atoms are displaced.
+
+Let $\hat P_{\rm W}(\lambda)$ denote the projector onto the $J$-dimensional Wannier subspace at displacement amplitude $\lambda$,
+\begin{equation}
+    \hat P_{\rm W}(\lambda)
+    =
+    \sum_{s=1}^{J}
+    |u_s^W(\lambda)\rangle
+    \langle u_s^W(\lambda)|,
+\end{equation}
+where the $\mathbf k$ dependence is implicit. Although the projector is independent of the choice of gauge within the Wannier subspace, the gauge itself is fixed by projecting the reference states,
+\begin{equation}
+    |\phi_s(\lambda)\rangle
+    =
+    \hat P_{\rm W}(\lambda)|u_s^W(0)\rangle.
+\end{equation}
+The projected states have an overlap matrix
+\begin{equation}
+    \mathcal O_{st}(\lambda)
+    =
+    \langle\phi_s(\lambda)|\phi_t(\lambda)\rangle
+    =
+    \langle u_s^W(0)|\hat P_{\rm W}(\lambda)
+    |u_t^W(0)\rangle.
+    \eqlab{projection-overlap}
+\end{equation}
+Assuming that $\mathcal O$ is nonsingular, we obtain the Wannier-gauge states by L\"owdin orthonormalization,
+\begin{equation}
+    |u_s^W(\lambda)\rangle
+    =
+    \sum_t|\phi_t(\lambda)\rangle
+    [\mathcal O^{-1/2}(\lambda)]_{ts}.
+    \eqlab{projection-gauge}
+\end{equation}
+An important property of this construction is that the overlap matrix between the reference and displaced Wannier-gauge states,
 \begin{align}
-\Ab_{\lambda,st}(\mathbf k)&=i\sum_{\mathbf R}e^{i\mathbf k\cdot\mathbf b_{st}(\mathbf R)}\Lambda_{st}(\mathbf R),
-\eqlab{Alambda}\\
-\Omb_{\lambda\mu,st}(\mathbf k)&=\sum_{\mathbf R}e^{i\mathbf k\cdot\mathbf b_{st}(\mathbf R)}\big[\partial_\lambda X_{\mu,st}(\mathbf R)\nn
-&\hspace{6em}+b_{\mu,st}(\mathbf R)\Lambda_{st}(\mathbf R)\big],
-\eqlab{Omegalambda}
+    M_{st}(\lambda) &= \langle u_s^W(0)|u_t^W(\lambda)\rangle
+    \nn  &= [\mathcal O^{1/2}(\lambda)]_{st},
+    \eqlab{reference-overlap}
 \end{align}
-with $\Lambda_{st}(\mathbf R)=\langle\mathbf 0s|\partial_\lambda|\mathbf Rt\rangle$ and $X_{\mu,st}(\mathbf R)=\langle\mathbf 0s|\hat r_\mu-\tau_{s\mu}|\mathbf Rt\rangle$.
-$\Lambda$ describes the rotation and deformation of the Wannier functions with $\lambda$; it is not written by standard Wannier codes, but it is determined by the projection matrices and gauge matrices of the two structures.
+is Hermitian. Its derivative at $\lambda=0$,
+\begin{equation}
+    \left.\partial_\lambda M_{st}\right|_0 =
+    \left. \langle u_s^W|\partial_\lambda u_t^W\rangle \right|_0,
+\end{equation}
+must therefore also be Hermitian. On the other hand, differentiation of the orthonormality condition $\langle u_s^W|u_t^W\rangle=\delta_{st}$ gives
+\begin{equation}
+    \langle u_s^W|\partial_\lambda u_t^W\rangle
+    =
+    -\langle u_t^W|\partial_\lambda u_s^W\rangle^*,
+\end{equation}
+which requires the same matrix to be anti-Hermitian. It must therefore vanish, giving
+\begin{equation}
+    \Ab_\lambda(\mathbf k,0)=0.
+    \eqlab{frozen-gauge}
+\end{equation}
+Since this holds at every $\mathbf k$, the mixed curl at the reference structure reduces to
+\begin{equation}
+    \Omb_{\mu\lambda}
+    =
+    -\partial_\lambda\Ab_\mu.
+    \eqlab{mixed-curl}
+\end{equation}
+Substituting \eq{frozen-gauge} into \eq{parts}, we obtain the mixed-curvature contributions
+\begin{align}
+    \BB_{\mu\lambda}^{\rm int}
+    &=
+    i(d_\mu^\dagger d_\lambda
+    -d_\lambda^\dagger d_\mu),
+    \nn
+    \BB_{\mu\lambda}^{\rm cross}
+    &=
+    -d_\lambda^\dagger a_\mu
+    -a_\mu^\dagger d_\lambda,
+    \nn
+    \BB_{\mu\lambda}^{\rm ext}
+    &=
+    -U^\dagger(\partial_\lambda\Ab_\mu)U.
+    \eqlab{mixed-curvature}
+\end{align}
+Thus, the only additional quantities required to
+evaluate the mixed curvature are
+$\partial_\lambda\Hb$ and $\partial_\lambda\Ab_\mu$.
 
-\subsection{First-principles Calculations}
+We hold the nominal orbital positions
+$\boldsymbol\tau_s$ fixed throughout, and use a common
+real-space interpolation convention for both structures.
+The variation of the Wannier functions therefore
+enters through the real-space matrix elements rather
+than through changes in the Bloch phase factors.
+For a structure displaced by an amplitude $\lambda=Q$,
+the required derivatives at $\lambda=0$ are evaluated
+by finite differences,
+\begin{align}
+    \partial_\lambda\Hb(\mathbf k)
+    &\simeq
+    \frac{\Hb(\mathbf k,Q)-\Hb(\mathbf k,0)}{Q},
+    \nn
+    \partial_\lambda\Ab_\mu(\mathbf k)
+    &\simeq
+    \frac{\Ab_\mu(\mathbf k,Q)-\Ab_\mu(\mathbf k,0)}{Q}.
+    \eqlab{secant}
+\end{align}
+All remaining quantities entering the curvature are
+evaluated at the undistorted structure. Evaluating
+these quantities instead at the displaced structure,
+while retaining the same finite differences, provides
+a second estimate of the linear response.
 
+Although the finite differences in \eq{secant}
+are individually accurate to first order in $Q$,
+the integrated response benefits from the symmetry
+relating the positive and negative displacements.
+For a symmetry-allowed displacement pattern, a
+$\theta$-odd operation of the reference structure
+maps $Q$ onto $-Q$. Since the axion-angle variation
+also changes sign, the finite-difference estimates
+of its derivative are even functions of $Q$, provided
+the Wannier constructions and numerical integration
+respect this symmetry relation. The estimates
+therefore have the expansion
+\begin{equation}
+    \gamma_a(Q)
+    =
+    \left.\frac{\partial\theta}{\partial Q_a}\right|_0
+    +c_2Q^2+c_4Q^4+\cdots.
+    \eqlab{amplitude-convergence}
+\end{equation}
 
-The first-principles calculations for MBT are performed using \code{Quantum ESPRESSO} with fully relativistic PAW pseudopotentials incorporating spin-orbit coupling.
-The A-type AFM ordering is imposed via noncollinear magnetism, with the Mn$_1$ and Mn$_2$ sublattices initialized with opposite spin orientations along the $c$ axis.
-We employ a plane-wave energy cutoff of 60~Ry (charge density cutoff of 240~Ry) and include van der Waals corrections via the DFT-D3 scheme to properly describe the interlayer bonding.
-Calculations are performed with and without a Hubbard $U$ correction on the Mn $3d$ orbitals; we test values of $U = 0$, 1, 3, and 4~eV.
+\subsection{First-principles implementation}
+\label{sec:first-principles}
 
-For each axion-active phonon mode, atomic positions are displaced along the normalized \code{SMODES} eigenvector with an amplitude $Q = 0.01$~\AA, chosen to remain within the linear-response regime.
-Both the undistorted and displaced structures are converged self-consistently, followed by non-self-consistent (NSCF) calculations on a uniform $k$-point mesh.
+The electronic structure calculations are performed
+using \code{Quantum ESPRESSO}~\cite{giannozzi2009quantum,giannozzi2017advanced} within density functional theory, employing fully relativistic projector augmented-wave (PAW) pseudopotentials, noncollinear magnetism, and spin-orbit coupling. We use the local density approximation (LDA) supplemented by a Hubbard $U$ correction. We tune the $U$ value to match experimental band gaps and magnetic moments, and to remain in the desired correlation regime. 
 
-The resulting Bloch eigenstates are Wannierized using \code{Wannier90} \cite{marzari1997, marzari2012} with a disentanglement window of $-7$ to $15$~eV and a frozen window of $2.5$ to $11$~eV.
-The initial projections consist of Mn $3d$, Bi $6p$, and Te $5p$ orbitals on all atoms in the unit cell, yielding 92 spinor trial states that span 46 Wannier functions (after accounting for spin-orbit coupling) from a set of approximately 75 entangled bands.
-The Wannierized tight-binding Hamiltonians are imported into the \code{PythTB} framework \cite{Cole_Python_Tight_Binding_2025} for efficient evaluation of the axion response.
+We use the \code{SMODES} software to identify the symmetry-adapted displacement patterns according to the selection rules of  Sec.~\ref{sec:notation}. We displace the atomic positions according to these patterns, and choose the displacement amplitude so as to remain within the linear-response regime. For the reference (undistorted) and displaced structures we perform a self-consistent DFT calculation followed by a non-self-consistent calculation on a uniform $\mathbf{k}$-point mesh. The forces obtained from the displaced structures are also used to construct the force-constant matrix within the axion-active displacement subspace.
 
-An important technical consideration concerns the $\mathcal{P}\Theta$ symmetry, which enforces Kramers-like degeneracy at every $\mathbf{k}$-point even in the magnetically ordered state.
-\code{Quantum ESPRESSO} does not automatically detect this composite symmetry; to enforce the correct degeneracy structure we shift the crystallographic origin to the midpoint between the two Mn sublattices.
+The resulting Bloch states are Wannierized using \code{Wannier90}~\cite{marzari1997maximally, marzari2012maximally}. For the reference structure, we select atom-centered trial orbitals according to the orbital character of the occupied and low-lying unoccupied bands. The outer and frozen energy windows are chosen to obtain a Wannier representation that accurately reproduces the relevant electronic structure. For the displaced structures, we instead use the reference Wannier functions as trial functions, as described in Sec.~\ref{sec:phonon-direction}. No iterative disentanglement or spread minimization is performed.
 
+The Hamiltonian and position matrix elements are then used to interpolate the ordinary and mixed Berry curvatures throughout the Brillouin zone. We use the \code{PythTB}~\cite{pythtb2025} code to evaluate to interpolated Berry curvatures. The linear axion response is obtained by evaluating the four-curvature integral of \eq{4curv-reduced} at the reference configuration. Convergence is assessed with respect to the displacement amplitude, the Wannier representation, and the $\mathbf{k}$-point sampling of the integral. The material-specific computational parameters are given in Sec.~\ref{sec:applications}.
 
-All density-functional theory calculations are performed using the \code{Quantum ESPRESSO} package with fully relativistic projector augmented-wave (PAW) pseudopotentials, noncollinear magnetism, and spin-orbit coupling.
-The exchange-correlation functional is treated within the \st{PBE generalized gradient approximation} LDA.
-
-A Hubbard $U$ correction is applied to the transition-metal $d$ states to account for on-site Coulomb repulsion; the optimal value of $U$ is determined by comparison with experimental band gaps and magnetic moments.
-
-For each material, we perform self-consistent (SCF) calculations for the undistorted structure and for structures displaced along each axion-active phonon mode.
-Non-self-consistent (NSCF) calculations are then performed on a uniform $k$-point mesh to obtain the Bloch eigenstates needed for Wannierization.
-
-The first-principles calculations for Y$_2$Ir$_2$O$_7$ are performed using \code{Quantum ESPRESSO} with fully relativistic PAW pseudopotentials and spin-orbit coupling.
-The AIAO magnetic order is imposed by initializing the four Ir sublattice moments along their respective local $\langle 111 \rangle$ directions.
-The four Ir sites are treated as distinct atomic types in the \code{Quantum ESPRESSO} input to allow independent specification of the magnetic moment directions.
-We use a plane-wave energy cutoff of 50~Ry (charge density cutoff of 500~Ry) and a $4 \times 4 \times 4$ $k$-point mesh for the self-consistent calculation.
-A Hubbard $U$ correction is applied to the Ir $5d$ states within the ortho-atomic DFT+$U$ framework; we test values of $U = 1.0$ and $3.0$~eV.
-Marzari-Vanderbilt cold smearing with a broadening of 5~mRy is used to stabilize the self-consistent cycle.
-
-
-Starting from the NSCF Bloch eigenstates, we construct maximally localized Wannier functions using \code{Wannier90}.
-The disentanglement procedure is employed to extract a set of smoothly connected bands from the entangled manifold.
-Initial projections are chosen based on the atomic orbital character of the relevant bands and the resulting tight-binding Hamiltonians faithfully reproduce the low-energy electronic structure.
-
-For MBT, the Wannier basis consists of 92 spinor trial states (Mn $3d$, Bi $6p$, Te $5p$) spanning 46 Wannier functions with a disentanglement window of $[-7, 15]$~eV and a frozen window of $[2.5, 11]$~eV.
-The Wannierized Hamiltonians are imported into the \code{PythTB} framework \cite{Cole_Python_Tight_Binding_2025}.
 
 \section{Applications to magnetic insulators}
 \label{sec:applications}
@@ -716,7 +705,6 @@ a symmetry-allowed channel for bulk axion dynamics.
 
 \subsection{Crystal and magnetic structures}
 \label{sec:crystal-structures}
-
 
 \begin{table*}[t]
 \caption{Magnetic symmetry and $\theta$-odd operations of the reference structures. Operations are labeled by their magnetic point-group representatives, since $\chi_\theta(g)=s(g)\det R_g$ is independent of the translation part of $g$. A prime denotes combination with time reversal. In \MBT{}, an asterisk indicates operations accompanied by the half translation $\tau_{1/2}$ that exchanges the magnetic layers. In \YIO{}, $C_{2d}$ denotes a twofold axis along $\langle110\rangle$; $C_{2\perp}$ in \MBT{} is perpendicular to $c$.}
@@ -1060,6 +1048,16 @@ channel that these spin fluctuations cannot supply.
 \subsection{Electronic structure}
 \label{sec:electronic-structure}
 
+\paragraph{\MBT{}}
+
+The A-type AFM ordering is imposed via noncollinear magnetism, with the Mn$_1$ and Mn$_2$ sublattices initialized with opposite spin orientations along the $c$ axis. We employ a plane-wave energy cutoff of 60~Ry (charge density cutoff of 240~Ry) and include van der Waals corrections via the DFT-D3 scheme to properly describe the interlayer bonding. Calculations are performed with and without a Hubbard $U$ correction on the Mn $3d$ orbitals; we test values of $U = 0$, 1, 3, and 4~eV.
+
+\paragraph{\YIO{}}
+
+The AIAO magnetic order is imposed by initializing the four Ir sublattice moments along their respective local $\langle 111 \rangle$ directions.
+The four Ir sites are treated as distinct atomic types in the \code{Quantum ESPRESSO} input to allow independent specification of the magnetic moment directions. We use a plane-wave energy cutoff of 50~Ry (charge density cutoff of 500~Ry) and a $4 \times 4 \times 4$ $k$-point mesh for the self-consistent calculation. A Hubbard $U$ correction is applied to the Ir $5d$ states within the ortho-atomic DFT+$U$ framework; we test values of $U = 1.0$ and $3.0$~eV.
+Marzari-Vanderbilt cold smearing with a broadening of 5~mRy is used to stabilize the self-consistent cycle.
+
 % Comparison of the DFT and Wannier-interpolated
 % electronic structures of YIO and MBT.
 %
@@ -1146,7 +1144,240 @@ The convergence behavior is smooth, with the result stabilizing beyond approxima
 % Discuss experimental implications and possible
 % extensions of the theory.
 
+\appendix
 
+\section{Phonon-direction connection in a general Wannier gauge}
+\seclab{lambda}
+
+For completeness, we give the real-space expressions
+for the Wannier-gauge connection along the phonon
+direction without imposing the projection gauge
+of \sref{phonon-direction}.
+
+Holding the nominal orbital positions
+$\boldsymbol\tau_s$ fixed, differentiation of the
+Wannier-gauge Bloch sums with respect to $\lambda$
+gives
+\begin{equation}
+    \Ab_{\lambda,st}(\mathbf k)
+    =
+    i\sum_{\mathbf R}
+    e^{i\mathbf k\cdot\mathbf b_{st}(\mathbf R)}
+    \Lambda_{st}(\mathbf R),
+    \eqlab{general-Alambda}
+\end{equation}
+where
+\begin{equation}
+    \Lambda_{st}(\mathbf R)
+    =
+    \langle\mathbf 0s|
+    \partial_\lambda|\mathbf Rt\rangle.
+    \eqlab{lambda-matrix}
+\end{equation}
+Differentiation of the orthonormality condition
+of the Wannier functions implies
+\begin{equation}
+    \Lambda_{st}(\mathbf R)
+    =
+    -\Lambda_{ts}^*(-\mathbf R),
+\end{equation}
+ensuring that $\Ab_\lambda$ is Hermitian.
+
+Defining
+\begin{equation}
+    X_{\mu,st}(\mathbf R)
+    =
+    \langle\mathbf 0s|
+    \hat r_\mu-\tau_{s\mu}
+    |\mathbf Rt\rangle,
+\end{equation}
+the mixed curl is
+\begin{align}
+    \Omb_{\mu\lambda,st}(\mathbf k)
+    &=
+    \partial_\mu\Ab_{\lambda,st}(\mathbf k)
+    -
+    \partial_\lambda\Ab_{\mu,st}(\mathbf k)
+    \nn
+    &=
+    -\sum_{\mathbf R}
+    e^{i\mathbf k\cdot\mathbf b_{st}(\mathbf R)}
+    \big[
+        b_{\mu,st}(\mathbf R)\Lambda_{st}(\mathbf R)
+        \nn
+    &\hspace{8em}
+        +\partial_\lambda X_{\mu,st}(\mathbf R)
+    \big].
+    \eqlab{general-Omegalambda}
+\end{align}
+
+The phonon-direction connection at the reference
+structure may also be estimated directly from the
+overlap of the reference and displaced Wannier-gauge
+states. Let
+\begin{equation}
+    G_{st}(\mathbf k,\lambda)
+    =
+    \langle u_s^W(\mathbf k,0)|
+    u_t^W(\mathbf k,\lambda)\rangle.
+\end{equation}
+Using the projection matrix $T$ defined in
+\eq{displaced-projections} and the Wannier-gauge
+matrix $V(\lambda)$ of the displaced structure,
+we have
+\begin{equation}
+    G(\mathbf k,\lambda)
+    =
+    T^\dagger(\mathbf k,\lambda)
+    V(\mathbf k,\lambda).
+\end{equation}
+The connection is then
+\begin{equation}
+    \Ab_\lambda(\mathbf k,0)
+    =
+    \lim_{\lambda\to0}
+    \frac{i}{2\lambda}
+    \left[
+        G(\mathbf k,\lambda)
+        -
+        G^\dagger(\mathbf k,\lambda)
+    \right].
+    \eqlab{Lambda-check}
+\end{equation}
+
+In the projection gauge of \eq{projection-gauge},
+the overlap matrix is $G=S^{1/2}$ and is therefore
+Hermitian. Consequently, $\Ab_\lambda(\mathbf k,0)$
+vanishes, in agreement with \eq{frozen-gauge}.
+This relation provides a consistency check of the
+relative Wannier-gauge construction.
+
+\section{PAW overlaps between displaced structures}
+\seclab{paw-overlaps}
+
+In practice, the Wannier functions of the undistorted
+structure are constructed by projection from atomic
+trial orbitals. For the displaced structure, we instead
+use the reference Wannier functions as trial orbitals.
+The projection matrix supplied to \code{Wannier90}
+(via the \texttt{.amn} file) is therefore
+\begin{equation}
+    \mathcal{S}_{ms}(\mathbf k,\lambda)
+    =
+    \langle\psi_{m\mathbf k}(\lambda)|
+    \psi_{s\mathbf k}^W(0)\rangle,
+    \eqlab{displaced-projections}
+\end{equation}
+where $|\psi_{m\mathbf k}(\lambda)\rangle$ is a Bloch
+eigenstate of the displaced structure and
+$|\psi_{s\mathbf k}^W(0)\rangle$ is the Bloch sum
+of a reference Wannier function.
+
+Rather than evaluating the Wannier functions explicitly
+in real space, we express their Bloch sums in terms
+of the Bloch eigenstates of the undistorted structure,
+\begin{equation}
+    |\psi_{s\mathbf k}^W(0)\rangle
+    =
+    \sum_n|\psi_{n\mathbf k}(0)\rangle
+    V_{ns}^{(0)}(\mathbf k),
+    \eqlab{reference-wannier-gauge}
+\end{equation}
+where $V^{(0)}$ is the transformation matrix from
+the Bloch eigenstates to the reference Wannier gauge,
+obtained from the \code{Wannier90} calculation.
+
+
+Substitution into \eq{displaced-projections} gives
+\begin{equation}
+    \mathcal{S}_{ms}(\mathbf k,\lambda)
+    =
+    \sum_n M_{mn}(\mathbf k,\lambda)
+    V_{ns}^{(0)}(\mathbf k),
+    \eqlab{amn-construction}
+\end{equation}
+where
+\begin{equation}
+    M_{mn}(\mathbf k,\lambda)
+    =
+    \langle\psi_{m\mathbf k}(\lambda)|
+    \psi_{n\mathbf k}(0)\rangle
+    \eqlab{cross-structure-overlap}
+\end{equation}
+is the overlap matrix between the Bloch eigenstates of the displaced and undistorted structures. 
+
+The evaluation of $M$ in the projector-augmented-wave (PAW) formalism requires augmentation contributions from the atomic positions in both structures. In the PAW formalism, the all-electron and pseudo wave functions are related by
+$|\psi_n(\lambda)\rangle
+=\hat{\mathcal T}_\lambda
+|\widetilde\psi_n(\lambda)\rangle$,
+where the PAW transformation $\hat{\mathcal T}_\lambda$ depends on the ionic positions. Consequently, the overlaps entering \eq{cross-structure-overlap} are given by
+\begin{equation}
+    M_{mn}(\lambda)
+    =
+    \langle\widetilde\psi_m(\lambda)|
+    \hat{\mathcal T}_\lambda^\dagger
+    \hat{\mathcal T}_0
+    |\widetilde\psi_n(0)\rangle,
+\end{equation}
+where the $\mathbf k$ dependence is implicit.
+
+Within the one-center approximation, we evaluate these overlaps as
+\begin{align}
+    M_{mn}(\lambda)
+    &\simeq
+    \langle\widetilde\psi_m(\lambda)|
+    \widetilde\psi_n(0)\rangle
+    \nn
+    &\quad+
+    \sum_{\kappa ij}
+    B_{im}^{\kappa *}(\lambda)
+    q_{ij}^\kappa(\lambda)
+    B_{jn}^\kappa(0),
+\end{align}
+where
+\begin{equation}
+    B_{in}^\kappa(\lambda)
+    =
+    \langle p_i^\kappa(\lambda)|
+    \widetilde\psi_n(\lambda)\rangle
+\end{equation}
+are the overlaps with the PAW projectors centered on atom $\kappa$.
+
+To first order in the atomic displacement $\Delta\mathbf r_\kappa$, the augmentation matrix is given by
+\begin{equation}
+    q_{ij}^\kappa(\lambda)
+    \simeq
+    q_{ij}^\kappa(0)
+    +
+    \Delta\mathbf r_\kappa\cdot\mathbf D_{ij}^\kappa,
+\end{equation}
+where
+\begin{align}
+    q_{ij}^\kappa(0)
+    &=
+    \langle\phi_i^\kappa|\phi_j^\kappa\rangle
+    -
+    \langle\widetilde\phi_i^\kappa|
+    \widetilde\phi_j^\kappa\rangle,
+    \nn
+    \mathbf D_{ij}^\kappa
+    &=
+    \langle\phi_i^\kappa|
+    \boldsymbol\nabla|\phi_j^\kappa\rangle
+    -
+    \langle\widetilde\phi_i^\kappa|
+    \boldsymbol\nabla|\widetilde\phi_j^\kappa\rangle.
+\end{align}
+Here $\phi_i^\kappa$ and $\widetilde\phi_i^\kappa$
+are the all-electron and pseudo partial waves,
+respectively. In evaluating $\mathbf D_{ij}^\kappa$,
+we retain the large relativistic components of
+the partial waves.
+
+At zero displacement, this expression reduces
+to the conventional PAW overlap, ensuring that
+the reference Wannier functions are recovered
+when projected onto the undistorted structure.
 
 \bibliography{ref}
 
