@@ -1,0 +1,2 @@
+# Keep the Figure 1 generators despite the repository-wide scripts rule.
+!/scripts/

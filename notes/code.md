@@ -42,7 +42,9 @@ c2_base = axion.c2_density(curvature.omega(curvature.connection(fb, 82, beta)))
 `pipeline/c2.py` is exactly this on a slice of the k list; `pipeline/dtheta.py` integrates. For one run alone (bands,
 parities): `wannier.run_model(wannier90.read_run(folder, prefix, overlaps=False), pin=True)`.
 
-## `wannier.py` (seven functions; replaces most of the 3,000 lines of the old `wannier/`)
+## `wannier.py` and PythTB
+
+In the current checkout PythTB owns checkpoint parsing, the first four operations below, and model assembly. The project re-exports the low-level functions for older notebooks and chooses the shared sites. See `pythtb.w90` and `W90.from_checkpoint`. The frozen cluster bundle retains the original project implementation.
 
 | function | does |
 |---|---|

@@ -1,0 +1,31 @@
+[material]
+formula = "Y2Ir2O7"
+magnetic_order = "All-in-all-out"
+functional = "LDA+U"
+U = 3.0
+spin_orbit = true
+
+[wannier]
+mesh = [8, 8, 8]
+num_bands = 300
+num_wann = 176
+num_occ = 156
+frozen_window = [-14.0, 12.422]
+outer_window = [-14.0, 22.644]
+window_id = "f12.422_w22.644_k8"
+
+[wannier.projections]
+Y = ["p"]
+Ir = ["d"]
+O = ["s", "p"]
+
+[displacements]
+irrep = "GM2-"
+patterns = ["4 Y", "4 Ir", "12 O(48f)"]
+response_amplitudes = [[0.01, 0.02, 0.03, 0.05], [0.01, 0.02, 0.03, 0.05], [0.01, 0.02, 0.03, 0.05]]
+force_amplitude = 0.01
+force_series = [0.01, 0.02, 0.03, 0.05]
+
+[integration]
+method = "uniform"
+grid = [10, 1, -1, 10]

@@ -79,3 +79,25 @@ def test_mixed_block_by_hand(mbt_pair):
         pure = mixed_curl[i] - 1j * (a_vv[i] @ a_vv[3] - a_vv[3] @ a_vv[i])
         assert np.abs(ext4[i, 3] - (cross + pure)).max() < HAND * scale, f"(k_{i}, beta) entry != hand assembly"
     assert np.abs(ext4 - np.conj(np.swapaxes(ext4, -1, -2))).max() < HAND * scale, "curvature blocks not Hermitian"
+
+
+def test_frozen_pair_vs_reference(mbt_pair):
+    """Compare all four directions using invariant products in independent eigenframes."""
+    from axion_phonon.curvature import pair_curvature
+    base, mode = mbt_pair["base_model"], mbt_pair["mode_model"]
+    n, q = mbt_pair["n_occ"], mbt_pair["dbeta"]
+    k = np.array([[0, 0, 0], [.5, .515625, .5], [.13, .37, .22]])
+    fields = [curvature.fields(m, curvature.position_terms(m, dtype=complex), k) for m in (base, mode)]
+    beta = axion.beta_terms(*fields, q)
+    for end, f in enumerate(fields):
+        c = curvature.connection(f, n, beta)
+        expected = [curvature.omega_internal(c), curvature.omega_cross(c), curvature.omega_external(c)]
+        parts = pair_curvature(base, mode, k, n, q, endpoint=end, parts=True)
+        actual = [parts[key] for key in ("internal", "cross", "external")]
+        for i in range(3):
+            for j in range(i, 3):
+                def products(blocks):
+                    return np.einsum("abkmn,cdknm->abcdk", blocks[i], blocks[j])
+                np.testing.assert_allclose(products(actual), products(expected), atol=1e-7, rtol=1e-7)
+        np.testing.assert_allclose(axion.c2_density(sum(actual)), axion.c2_density(sum(expected)),
+                                   atol=1e-8, rtol=1e-8)

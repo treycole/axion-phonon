@@ -19,13 +19,12 @@ DATA = REPO / "data"
 DRAFT = REPO / "paper/draft/main_draft.tex"
 REPORT = REPO / "analysis/reproducibility_report.md"
 MANIFEST = REPO / "analysis/reproducibility_manifest.json"
-WINDOWS = {"Y2Ir2O7": "f12.422_w22.644_k8", "MnBi2Te4": "f10.962_w12.810_k8"}
+sys.path.insert(0, str(REPO))
+from analysis.production import MATERIALS, YIO_Q, KLIST_SETTINGS
+from axion_phonon.config import validate_inputs
 SOURCES = {"Y2Ir2O7": "aggregate", "MnBi2Te4": "aggregate"}  # aggregate or chunks
-YIO_Q = (0.01, 0.02, 0.03, 0.05)
-KLIST_SETTINGS = {"Y2Ir2O7": (10, 1, -1, 10), "MnBi2Te4": (16, 4, 3, 8)}
 SAVE_TOLERANCE = 1e-12  # numerical agreement with the saved integration, rad/angstrom
 # ----
-sys.path.insert(0, str(REPO))
 from axion_phonon import tube
 
 
@@ -142,14 +141,25 @@ def inventory(window, material, structures):
 
 def main():
     manuscript = DRAFT.read_text()
-    inputs = {DRAFT, Path(__file__).resolve(), REPO / "axion_phonon/tube.py"}
+    inputs = {DRAFT, Path(__file__).resolve(), REPO / "axion_phonon/tube.py", REPO / "analysis/production.py"}
     rows, availability = [], {}
-    for material, window_name in WINDOWS.items():
-        window = DATA / material / "windows" / window_name
-        prefix, count = ("GM2-", 3) if material == "Y2Ir2O7" else ("T2-", 4)
+    local = {}
+    for cfg in MATERIALS:
+        validate_inputs(cfg)
+        material, window = cfg.material.formula, cfg.production_dir
+        inputs.update([cfg.path, REPO / "axion_phonon/config.py",
+                       window / "base/out" / f"{material}.win",
+                       cfg.data_dir / "dft/base/scf/out" / f"{material}.scf.in"])
+        local[material] = {
+            "windows": {w.name: {d.name: [f.name for f in sorted(d.glob("*.npz"))]
+                                 for d in sorted(w.glob("dtheta_*")) if d.is_dir()}
+                        for w in sorted((cfg.data_dir / "windows").iterdir()) if w.is_dir()},
+            "scf_outputs": [p.parents[2].name for p in sorted(cfg.data_dir.glob(f"dft/*/scf/out/{material}.scf.out"))],
+            "u_scan_folders": [p.name for p in sorted(cfg.data_dir.glob("studies/u_scan/U*")) if p.is_dir()],
+        }
+        prefix = cfg.displacements.irrep
         structures = []
-        for pattern in range(1, count+1):
-            amplitudes = YIO_Q if material == "Y2Ir2O7" else ((0.01, 0.03) if pattern == 3 else (0.01,))
+        for pattern, amplitudes in enumerate(cfg.displacements.response_amplitudes, 1):
             for q in amplitudes:
                 structure = f"{prefix}_p{pattern}_Q{q:.2f}"
                 structures.append(structure)
@@ -203,9 +213,17 @@ def main():
                     manuscript=str(DRAFT.relative_to(REPO)), runtime=dict(python=platform.python_version(), numpy=np.__version__,
                     executable=sys.executable, platform=platform.platform()), runs=rows, yio_fits=yio_fits,
                     mbt_pattern3_limit=mbt_limit.tolist(), charges=charges, comparisons=checks, wannier_input_presence=availability,
+                    local_inventory=local,
                     files=[dict(path=str(p.relative_to(REPO)), bytes=p.stat().st_size,
                                 sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in sorted(inputs)])
     failed = [c for c in checks if not c["matches"]]
+    missing = []
+    for folder, files in availability.items():
+        absent = [ext for ext in (".eig", ".nnkp", ".win") if not files[ext]]
+        if not (files[".chk"] or files[".chk.gz"]):
+            absent.append(".chk or .chk.gz")
+        if absent:
+            missing.append(f"| `{folder}` | {', '.join(absent)} |")
     lines = ["# Saved-density reproduction audit", "", f"All {len(rows)} production datasets were re-integrated; every saved dtheta table agrees within {SAVE_TOLERANCE:g} rad/Å.",
              "", "**The YIO draft's Q→0 numbers match the mean of the endpoint fits. Its stated undistorted-end convention fails at the printed precision for patterns 1 and 2.** Both fits are shown below; this audit does not choose a replacement convention.",
              "", "This verifies saved c₂ → integral → extrapolation → atomic charge. It does not rerun DFT, Wannier construction, curvature, or normal-mode force calculations. It uses `paper/draft/main_draft.tex`; `paper/main.tex` is an older copy with different numbers.",
@@ -221,8 +239,9 @@ def main():
     lines += [f'| {c["item"]} | {c["computed"]:+.9f} | {c["draft"]} | {c["difference"]:+.2e} | {c["rounding_tolerance"]:.1e} |' for c in failed]
     lines += ["", "## Provenance and limits", "", "The companion `reproducibility_manifest.json` records each actual input path, SHA-256 digest, runtime version, selected source, grid, full precision values, and comparison. No files in data/ are moved or rewritten.",
               "", "Aggregates must carry coordinates in exactly the k-list order. The full declared grid, array shapes, finite real and imaginary components, weights, and saved integration table are checked. Explicit chunk mode rejects duplicate, missing, noninteger, and out-of-range indices; chunks encode only indices, so their upstream k-list association cannot be independently proved.",
-              "", "The manifest inventories compressed/uncompressed Wannier inputs without reading or hashing large files. All selected MBT pairs have the required inputs here; the selected YIO displaced-run folders are absent locally. Saved-density reproduction is therefore available for both materials; a fresh YIO curvature calculation needs the missing Wannier runs.",
-              "", "Normal-mode numbers are a separate stage: YIO `analysis/yio/phonon/mode_couplings.py` currently hardcodes rounded derivatives; MBT `analysis/figures/fig7.ipynb` reads the saved pattern derivatives and SCF forces. This audit has not validated either force-constant calculation.", ""]
+              "", "The local_inventory section lists window folders, aggregate archives, SCF outputs and U-scan directories. Presence alone does not establish completeness. The manifest checks local input presence without hashing large Wannier files. All saved densities above can be integrated. Rebuilding the models also requires the inputs missing below.", "",
+              "| Local run folder | Missing inputs |", "|---|---|", *missing,
+              "", "Normal-mode numbers are a separate stage: YIO `analysis/phonons/yio_mode_couplings.py` currently hardcodes rounded derivatives; MBT `analysis/figures/fig7/fig7.ipynb` reads the saved pattern derivatives and SCF forces. This audit has not validated either force-constant calculation.", ""]
     REPORT.write_text("\n".join(lines))
     MANIFEST.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
     print(f"Re-integrated {len(rows)} datasets; {len(failed)} printed-number/convention discrepancies recorded.")

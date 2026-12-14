@@ -37,4 +37,6 @@ New note: name it `YYYY-MM-DD_<topic>.md`, open with a "Bottom line", and add on
 
 | 11-03 | [status_through_11-02](2026-11-03_status_through_11-02.md) | The notes/README status, production settings and "Next" history as of 2026-11-02, moved verbatim when the README was rewritten for the wrap-up | — |
 
+| 12-08 | [mbt_internal_manifold](2026-12-08_mbt_internal_manifold.md) | Te1 edge-doublet 2+2 contraction gives only 4.17% of internal response; neighboring bands essential, 16+16 has 3.16% spatial error; not a downfolded-model test | — |
+
 All dates are 2026.

@@ -36,7 +36,7 @@ node, set `STRUCTURE` in the `.sh` and run it (`SUBMIT=false` first: a dry run);
 `symmetry/run_yio_symmetry.{sh,py}` is the Y₂Ir₂O₇ counterpart of the MnBi₂Te₄ runner (band-traced curvature instead of
 T_ab, since AIAO breaks time reversal). Run on the cluster as above (2026-11-03: jobs 220828-30); the results are in
 `data/Y2Ir2O7/windows/f12.422_w22.644_k8/symmetry_GM2-_p*_Q0.01/out/`, summarized by
-`analysis/yio/symmetry/yio_symmetry.ipynb`.
+`analysis/symmetry/yio_symmetry.ipynb`.
 
 ## Not ported
 

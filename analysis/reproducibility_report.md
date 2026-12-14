@@ -10,6 +10,11 @@ This verifies saved c₂ → integral → extrapolation → atomic charge. It do
 
 | Material | Pattern | Q (Å) | Base end | Displaced end | k points | Saved-table max difference |
 |---|---:|---:|---:|---:|---:|---:|
+| MnBi2Te4 | 1 | 0.01 | -1.95890110 | -1.95500165 | 7928 | 0.0e+00 |
+| MnBi2Te4 | 2 | 0.01 | +3.81958656 | +3.87149315 | 7928 | 0.0e+00 |
+| MnBi2Te4 | 3 | 0.01 | +6.38694905 | +6.53961311 | 7928 | 0.0e+00 |
+| MnBi2Te4 | 3 | 0.03 | +6.36436073 | +7.82703073 | 7928 | 0.0e+00 |
+| MnBi2Te4 | 4 | 0.01 | -4.54478904 | -4.53670125 | 7928 | 0.0e+00 |
 | Y2Ir2O7 | 1 | 0.01 | -0.01711414 | -0.01721013 | 1000 | 0.0e+00 |
 | Y2Ir2O7 | 1 | 0.02 | -0.01709256 | -0.01747589 | 1000 | 0.0e+00 |
 | Y2Ir2O7 | 1 | 0.03 | -0.01705817 | -0.01792707 | 1000 | 0.0e+00 |
@@ -22,11 +27,6 @@ This verifies saved c₂ → integral → extrapolation → atomic charge. It do
 | Y2Ir2O7 | 3 | 0.02 | +0.06375701 | +0.06361028 | 1000 | 0.0e+00 |
 | Y2Ir2O7 | 3 | 0.03 | +0.06367956 | +0.06334462 | 1000 | 0.0e+00 |
 | Y2Ir2O7 | 3 | 0.05 | +0.06341996 | +0.06245422 | 1000 | 0.0e+00 |
-| MnBi2Te4 | 1 | 0.01 | -1.95890110 | -1.95500165 | 7928 | 0.0e+00 |
-| MnBi2Te4 | 2 | 0.01 | +3.81958656 | +3.87149315 | 7928 | 0.0e+00 |
-| MnBi2Te4 | 3 | 0.01 | +6.38694905 | +6.53961311 | 7928 | 0.0e+00 |
-| MnBi2Te4 | 3 | 0.03 | +6.36436073 | +7.82703073 | 7928 | 0.0e+00 |
-| MnBi2Te4 | 4 | 0.01 | -4.54478904 | -4.53670125 | 7928 | 0.0e+00 |
 
 ## YIO Q→0: a + bQ² + cQ⁴
 
@@ -73,6 +73,22 @@ The companion `reproducibility_manifest.json` records each actual input path, SH
 
 Aggregates must carry coordinates in exactly the k-list order. The full declared grid, array shapes, finite real and imaginary components, weights, and saved integration table are checked. Explicit chunk mode rejects duplicate, missing, noninteger, and out-of-range indices; chunks encode only indices, so their upstream k-list association cannot be independently proved.
 
-The manifest inventories compressed/uncompressed Wannier inputs without reading or hashing large files. All selected MBT pairs have the required inputs here; the selected YIO displaced-run folders are absent locally. Saved-density reproduction is therefore available for both materials; a fresh YIO curvature calculation needs the missing Wannier runs.
+The local_inventory section lists window folders, aggregate archives, SCF outputs and U-scan directories. Presence alone does not establish completeness. The manifest checks local input presence without hashing large Wannier files. All saved densities above can be integrated. Rebuilding the models also requires the inputs missing below.
 
-Normal-mode numbers are a separate stage: YIO `analysis/yio/phonon/mode_couplings.py` currently hardcodes rounded derivatives; MBT `analysis/figures/fig7.ipynb` reads the saved pattern derivatives and SCF forces. This audit has not validated either force-constant calculation.
+| Local run folder | Missing inputs |
+|---|---|
+| `data/MnBi2Te4/windows/f10.962_w12.810_k8/T2-_p3_Q0.03/out` | .chk or .chk.gz |
+| `data/Y2Ir2O7/windows/f12.422_w22.644_k8/GM2-_p1_Q0.01/out` | .eig, .nnkp, .win, .chk or .chk.gz |
+| `data/Y2Ir2O7/windows/f12.422_w22.644_k8/GM2-_p1_Q0.02/out` | .eig, .nnkp, .win, .chk or .chk.gz |
+| `data/Y2Ir2O7/windows/f12.422_w22.644_k8/GM2-_p1_Q0.03/out` | .eig, .nnkp, .win, .chk or .chk.gz |
+| `data/Y2Ir2O7/windows/f12.422_w22.644_k8/GM2-_p1_Q0.05/out` | .eig, .nnkp, .win, .chk or .chk.gz |
+| `data/Y2Ir2O7/windows/f12.422_w22.644_k8/GM2-_p2_Q0.01/out` | .eig, .nnkp, .win, .chk or .chk.gz |
+| `data/Y2Ir2O7/windows/f12.422_w22.644_k8/GM2-_p2_Q0.02/out` | .eig, .nnkp, .win, .chk or .chk.gz |
+| `data/Y2Ir2O7/windows/f12.422_w22.644_k8/GM2-_p2_Q0.03/out` | .eig, .nnkp, .win, .chk or .chk.gz |
+| `data/Y2Ir2O7/windows/f12.422_w22.644_k8/GM2-_p2_Q0.05/out` | .eig, .nnkp, .win, .chk or .chk.gz |
+| `data/Y2Ir2O7/windows/f12.422_w22.644_k8/GM2-_p3_Q0.01/out` | .eig, .nnkp, .win, .chk or .chk.gz |
+| `data/Y2Ir2O7/windows/f12.422_w22.644_k8/GM2-_p3_Q0.02/out` | .eig, .nnkp, .win, .chk or .chk.gz |
+| `data/Y2Ir2O7/windows/f12.422_w22.644_k8/GM2-_p3_Q0.03/out` | .eig, .nnkp, .win, .chk or .chk.gz |
+| `data/Y2Ir2O7/windows/f12.422_w22.644_k8/GM2-_p3_Q0.05/out` | .eig, .nnkp, .win, .chk or .chk.gz |
+
+Normal-mode numbers are a separate stage: YIO `analysis/phonons/yio_mode_couplings.py` currently hardcodes rounded derivatives; MBT `analysis/figures/fig7/fig7.ipynb` reads the saved pattern derivatives and SCF forces. This audit has not validated either force-constant calculation.

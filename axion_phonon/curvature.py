@@ -403,3 +403,55 @@ def omega(c: Connection) -> np.ndarray:
     individual pieces exchange weight as the Wannier space grows (section 5.4).
     """
     return omega_internal(c) + omega_cross(c) + omega_external(c)
+
+
+# Fixed-gauge displacement response using the general PythTB geometry routines.
+def frozen_gauge_curvature(model, k, *, occ_idxs, d_ham, d_connection,
+                           cartesian=False, non_abelian=True, parts=False):
+    """Add Q to the spatial fields with X_Q=0 and mixed basis curl -d_Q X.
+
+    All directions use a single occupied eigenframe. d_connection must use
+    the same spatial units as the velocity, reduced by default.
+    """
+    from pythtb import geometry
+    from pythtb.external import CURVATURE_PLANES, wannier_gauge_connection
+
+    if model.dim_k != 3 or not model.has_position_matrix:
+        raise ValueError("A 3D model with a full position operator is required.")
+    k = np.atleast_2d(k)
+    shape = (len(k), model.nstate, model.nstate)
+    dh, dx = np.asarray(d_ham), np.asarray(d_connection)
+    for name, field, expected in (("d_ham", dh, shape), ("d_connection", dx, (3, *shape))):
+        if field.shape != expected or not np.isfinite(field).all():
+            raise ValueError(f"{name} must be finite with shape {expected}")
+        if not np.allclose(field, field.conj().swapaxes(-1, -2), atol=1e-8, rtol=1e-7):
+            raise ValueError(f"{name} must be Hermitian")
+    energies, vectors = model.solve_ham(k, return_eigvecs=True)
+    velocity = model.velocity(k, cartesian=cartesian, flatten_spin_axis=True)
+    x, omega = wannier_gauge_connection(model, k, cartesian=cartesian, curvature=True)
+    conn = geometry.interband_connection(
+        energies, vectors, np.concatenate((velocity, dh[None])), occ_idxs=occ_idxs,
+        basis_connection=np.concatenate((x, np.zeros_like(x[:1]))),
+        basis_curvature=np.concatenate((omega, -dx)),
+        planes=CURVATURE_PLANES + ((0, 3), (1, 3), (2, 3)),
+    )
+    return geometry.berry_curvature(conn, non_abelian=non_abelian, parts=parts)
+
+
+def pair_curvature(base, displaced, k, n_occ, q, *, endpoint=0, parts=False):
+    """Return all four curvature directions in one occupied frame, reduced k."""
+    if endpoint not in (0, 1) or not np.isfinite(q) or q == 0:
+        raise ValueError("Choose endpoint 0 or 1 and a finite, nonzero displacement.")
+    if not 0 < n_occ < base.nstate:
+        raise ValueError("The occupied and empty blocks must both be nonempty.")
+    if (base.nstate != displaced.nstate or base.nspin != displaced.nspin or
+            not np.array_equal(base.periodic_dirs, displaced.periodic_dirs) or
+            not np.array_equal(base.lat_vecs, displaced.lat_vecs) or
+            not np.allclose(base.get_orb_vecs(), displaced.get_orb_vecs(), rtol=0, atol=1e-12)):
+        raise ValueError("Both structures must share a lattice and orbital embedding.")
+    k = np.atleast_2d(k)
+    h = [m.hamiltonian(k, flatten_spin_axis=True) for m in (base, displaced)]
+    x = [m.basis_connection(k, cartesian=False) for m in (base, displaced)]
+    return frozen_gauge_curvature(
+        (base, displaced)[endpoint], k, occ_idxs=np.arange(n_occ),
+        d_ham=(h[1]-h[0])/q, d_connection=(x[1]-x[0])/q, parts=parts)

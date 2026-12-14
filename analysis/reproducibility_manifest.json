@@ -9,6 +9,126 @@
   },
   "runs": [
     {
+      "material": "MnBi2Te4",
+      "pattern": 1,
+      "Q": 0.01,
+      "folder": "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p1_Q0.01",
+      "source": "aggregate",
+      "inputs": [
+        "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p1_Q0.01/klist.npz",
+        "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p1_Q0.01/c2.npz",
+        "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p1_Q0.01/dtheta.npz"
+      ],
+      "base": -1.958901101008366,
+      "displaced": -1.9550016497676799,
+      "k_count": 7928,
+      "grid": [
+        16,
+        4,
+        3,
+        8
+      ],
+      "saved_max_difference": 0.0,
+      "direct_sum_max_difference": 1.7763568394002505e-15,
+      "imaginary_density_ratio": 1.4771848706499995e-07
+    },
+    {
+      "material": "MnBi2Te4",
+      "pattern": 2,
+      "Q": 0.01,
+      "folder": "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p2_Q0.01",
+      "source": "aggregate",
+      "inputs": [
+        "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p2_Q0.01/klist.npz",
+        "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p2_Q0.01/c2.npz",
+        "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p2_Q0.01/dtheta.npz"
+      ],
+      "base": 3.819586558820755,
+      "displaced": 3.87149314805853,
+      "k_count": 7928,
+      "grid": [
+        16,
+        4,
+        3,
+        8
+      ],
+      "saved_max_difference": 0.0,
+      "direct_sum_max_difference": 3.9968028886505635e-15,
+      "imaginary_density_ratio": 2.4274582133513087e-07
+    },
+    {
+      "material": "MnBi2Te4",
+      "pattern": 3,
+      "Q": 0.01,
+      "folder": "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p3_Q0.01",
+      "source": "aggregate",
+      "inputs": [
+        "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p3_Q0.01/klist.npz",
+        "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p3_Q0.01/c2.npz",
+        "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p3_Q0.01/dtheta.npz"
+      ],
+      "base": 6.386949049290628,
+      "displaced": 6.539613113234198,
+      "k_count": 7928,
+      "grid": [
+        16,
+        4,
+        3,
+        8
+      ],
+      "saved_max_difference": 0.0,
+      "direct_sum_max_difference": 1.5987211554602254e-14,
+      "imaginary_density_ratio": 1.8950856861960177e-07
+    },
+    {
+      "material": "MnBi2Te4",
+      "pattern": 3,
+      "Q": 0.03,
+      "folder": "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p3_Q0.03",
+      "source": "aggregate",
+      "inputs": [
+        "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p3_Q0.03/klist.npz",
+        "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p3_Q0.03/c2.npz",
+        "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p3_Q0.03/dtheta.npz"
+      ],
+      "base": 6.364360730538745,
+      "displaced": 7.827030726977404,
+      "k_count": 7928,
+      "grid": [
+        16,
+        4,
+        3,
+        8
+      ],
+      "saved_max_difference": 0.0,
+      "direct_sum_max_difference": 4.440892098500626e-15,
+      "imaginary_density_ratio": 1.1805659336137741e-07
+    },
+    {
+      "material": "MnBi2Te4",
+      "pattern": 4,
+      "Q": 0.01,
+      "folder": "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p4_Q0.01",
+      "source": "aggregate",
+      "inputs": [
+        "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p4_Q0.01/klist.npz",
+        "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p4_Q0.01/c2.npz",
+        "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p4_Q0.01/dtheta.npz"
+      ],
+      "base": -4.544789039222045,
+      "displaced": -4.536701247241055,
+      "k_count": 7928,
+      "grid": [
+        16,
+        4,
+        3,
+        8
+      ],
+      "saved_max_difference": 0.0,
+      "direct_sum_max_difference": 2.042810365310288e-14,
+      "imaginary_density_ratio": 1.3784998627582043e-07
+    },
+    {
       "material": "Y2Ir2O7",
       "pattern": 1,
       "Q": 0.01,
@@ -295,126 +415,6 @@
       "saved_max_difference": 0.0,
       "direct_sum_max_difference": 1.0408340855860843e-16,
       "imaginary_density_ratio": 2.5722444550354455e-06
-    },
-    {
-      "material": "MnBi2Te4",
-      "pattern": 1,
-      "Q": 0.01,
-      "folder": "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p1_Q0.01",
-      "source": "aggregate",
-      "inputs": [
-        "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p1_Q0.01/klist.npz",
-        "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p1_Q0.01/c2.npz",
-        "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p1_Q0.01/dtheta.npz"
-      ],
-      "base": -1.958901101008366,
-      "displaced": -1.9550016497676799,
-      "k_count": 7928,
-      "grid": [
-        16,
-        4,
-        3,
-        8
-      ],
-      "saved_max_difference": 0.0,
-      "direct_sum_max_difference": 1.7763568394002505e-15,
-      "imaginary_density_ratio": 1.4771848706499995e-07
-    },
-    {
-      "material": "MnBi2Te4",
-      "pattern": 2,
-      "Q": 0.01,
-      "folder": "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p2_Q0.01",
-      "source": "aggregate",
-      "inputs": [
-        "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p2_Q0.01/klist.npz",
-        "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p2_Q0.01/c2.npz",
-        "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p2_Q0.01/dtheta.npz"
-      ],
-      "base": 3.819586558820755,
-      "displaced": 3.87149314805853,
-      "k_count": 7928,
-      "grid": [
-        16,
-        4,
-        3,
-        8
-      ],
-      "saved_max_difference": 0.0,
-      "direct_sum_max_difference": 3.9968028886505635e-15,
-      "imaginary_density_ratio": 2.4274582133513087e-07
-    },
-    {
-      "material": "MnBi2Te4",
-      "pattern": 3,
-      "Q": 0.01,
-      "folder": "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p3_Q0.01",
-      "source": "aggregate",
-      "inputs": [
-        "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p3_Q0.01/klist.npz",
-        "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p3_Q0.01/c2.npz",
-        "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p3_Q0.01/dtheta.npz"
-      ],
-      "base": 6.386949049290628,
-      "displaced": 6.539613113234198,
-      "k_count": 7928,
-      "grid": [
-        16,
-        4,
-        3,
-        8
-      ],
-      "saved_max_difference": 0.0,
-      "direct_sum_max_difference": 1.5987211554602254e-14,
-      "imaginary_density_ratio": 1.8950856861960177e-07
-    },
-    {
-      "material": "MnBi2Te4",
-      "pattern": 3,
-      "Q": 0.03,
-      "folder": "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p3_Q0.03",
-      "source": "aggregate",
-      "inputs": [
-        "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p3_Q0.03/klist.npz",
-        "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p3_Q0.03/c2.npz",
-        "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p3_Q0.03/dtheta.npz"
-      ],
-      "base": 6.364360730538745,
-      "displaced": 7.827030726977404,
-      "k_count": 7928,
-      "grid": [
-        16,
-        4,
-        3,
-        8
-      ],
-      "saved_max_difference": 0.0,
-      "direct_sum_max_difference": 4.440892098500626e-15,
-      "imaginary_density_ratio": 1.1805659336137741e-07
-    },
-    {
-      "material": "MnBi2Te4",
-      "pattern": 4,
-      "Q": 0.01,
-      "folder": "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p4_Q0.01",
-      "source": "aggregate",
-      "inputs": [
-        "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p4_Q0.01/klist.npz",
-        "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p4_Q0.01/c2.npz",
-        "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p4_Q0.01/dtheta.npz"
-      ],
-      "base": -4.544789039222045,
-      "displaced": -4.536701247241055,
-      "k_count": 7928,
-      "grid": [
-        16,
-        4,
-        3,
-        8
-      ],
-      "saved_max_difference": 0.0,
-      "direct_sum_max_difference": 2.042810365310288e-14,
-      "imaginary_density_ratio": 1.3784998627582043e-07
     }
   ],
   "yio_fits": [
@@ -561,30 +561,6 @@
   ],
   "comparisons": [
     {
-      "item": "Y2Ir2O7 p1, Q=0.01, base",
-      "computed": -0.017114142484317103,
-      "draft": "-0.017114",
-      "difference": -1.4248431710189857e-07,
-      "rounding_tolerance": 5e-07,
-      "matches": true
-    },
-    {
-      "item": "Y2Ir2O7 p2, Q=0.01, base",
-      "computed": 0.05502067613687663,
-      "draft": "+0.055021",
-      "difference": -3.238631233679068e-07,
-      "rounding_tolerance": 5e-07,
-      "matches": true
-    },
-    {
-      "item": "Y2Ir2O7 p3, Q=0.01, base",
-      "computed": 0.06386660620595411,
-      "draft": "+0.063867",
-      "difference": -3.9379404588590905e-07,
-      "rounding_tolerance": 5e-07,
-      "matches": true
-    },
-    {
       "item": "MnBi2Te4 p1, Q=0.01, base",
       "computed": -1.958901101008366,
       "draft": "-1.9589",
@@ -614,6 +590,30 @@
       "draft": "-4.5448",
       "difference": 1.0960777955482115e-05,
       "rounding_tolerance": 5e-05,
+      "matches": true
+    },
+    {
+      "item": "Y2Ir2O7 p1, Q=0.01, base",
+      "computed": -0.017114142484317103,
+      "draft": "-0.017114",
+      "difference": -1.4248431710189857e-07,
+      "rounding_tolerance": 5e-07,
+      "matches": true
+    },
+    {
+      "item": "Y2Ir2O7 p2, Q=0.01, base",
+      "computed": 0.05502067613687663,
+      "draft": "+0.055021",
+      "difference": -3.238631233679068e-07,
+      "rounding_tolerance": 5e-07,
+      "matches": true
+    },
+    {
+      "item": "Y2Ir2O7 p3, Q=0.01, base",
+      "computed": 0.06386660620595411,
+      "draft": "+0.063867",
+      "difference": -3.9379404588590905e-07,
+      "rounding_tolerance": 5e-07,
       "matches": true
     },
     {
@@ -746,6 +746,48 @@
     }
   ],
   "wannier_input_presence": {
+    "data/MnBi2Te4/windows/f10.962_w12.810_k8/base/out": {
+      ".chk": false,
+      ".chk.gz": true,
+      ".eig": true,
+      ".nnkp": true,
+      ".win": true
+    },
+    "data/MnBi2Te4/windows/f10.962_w12.810_k8/T2-_p1_Q0.01/out": {
+      ".chk": false,
+      ".chk.gz": true,
+      ".eig": true,
+      ".nnkp": true,
+      ".win": true
+    },
+    "data/MnBi2Te4/windows/f10.962_w12.810_k8/T2-_p2_Q0.01/out": {
+      ".chk": false,
+      ".chk.gz": true,
+      ".eig": true,
+      ".nnkp": true,
+      ".win": true
+    },
+    "data/MnBi2Te4/windows/f10.962_w12.810_k8/T2-_p3_Q0.01/out": {
+      ".chk": false,
+      ".chk.gz": true,
+      ".eig": true,
+      ".nnkp": true,
+      ".win": true
+    },
+    "data/MnBi2Te4/windows/f10.962_w12.810_k8/T2-_p3_Q0.03/out": {
+      ".chk": false,
+      ".chk.gz": false,
+      ".eig": true,
+      ".nnkp": true,
+      ".win": true
+    },
+    "data/MnBi2Te4/windows/f10.962_w12.810_k8/T2-_p4_Q0.01/out": {
+      ".chk": false,
+      ".chk.gz": true,
+      ".eig": true,
+      ".nnkp": true,
+      ".win": true
+    },
     "data/Y2Ir2O7/windows/f12.422_w22.644_k8/base/out": {
       ".chk": true,
       ".chk.gz": false,
@@ -836,60 +878,290 @@
       ".eig": false,
       ".nnkp": false,
       ".win": false
+    }
+  },
+  "local_inventory": {
+    "MnBi2Te4": {
+      "windows": {
+        "f10.278_w12.814_k8": {
+          "dtheta_T2-_p3_Q0.01": []
+        },
+        "f10.278_w13.696_k8": {
+          "dtheta_T2-_p3_Q0.01": []
+        },
+        "f10.278_w15.169_k8": {
+          "dtheta_T2-_p3_Q0.01": []
+        },
+        "f10.278_w15.412_k8": {
+          "dtheta_T2-_p3_Q0.01": []
+        },
+        "f10.698_w13.915_k10": {
+          "dtheta_T2-_p3_Q0.01": []
+        },
+        "f10.698_w13.915_k8": {
+          "dtheta_T2-_p3_Q0.01": []
+        },
+        "f10.790_w15.169_k8": {
+          "dtheta_T2-_p3_Q0.01": []
+        },
+        "f10.962_w12.810_k8": {
+          "dtheta_T2-_p1_Q0.01": [
+            "c2.npz",
+            "dtheta.npz",
+            "klist.npz"
+          ],
+          "dtheta_T2-_p2_Q0.01": [
+            "c2.npz",
+            "dtheta.npz",
+            "klist.npz"
+          ],
+          "dtheta_T2-_p3_Q0.01": [
+            "c2.npz",
+            "dtheta.npz",
+            "klist.npz"
+          ],
+          "dtheta_T2-_p3_Q0.03": [
+            "c2.npz",
+            "dtheta.npz",
+            "klist.npz"
+          ],
+          "dtheta_T2-_p4_Q0.01": [
+            "c2.npz",
+            "dtheta.npz",
+            "klist.npz"
+          ],
+          "dtheta_dense_T2-_p1_Q0.01": [
+            "klist.npz"
+          ],
+          "dtheta_dense_T2-_p2_Q0.01": [
+            "klist.npz"
+          ],
+          "dtheta_dense_T2-_p3_Q0.01": [
+            "klist.npz"
+          ],
+          "dtheta_dense_T2-_p4_Q0.01": [
+            "klist.npz"
+          ],
+          "dtheta_explicit_T2-_p3_Q0.01": [
+            "parts.npz"
+          ],
+          "dtheta_uniform16_T2-_p3_Q0.01": [
+            "klist.npz"
+          ],
+          "dtheta_uniform4_T2-_p3_Q0.01": [
+            "klist.npz"
+          ],
+          "dtheta_uniform8_T2-_p3_Q0.01": [
+            "klist.npz"
+          ]
+        },
+        "f10.962_w13.046_k8": {},
+        "f10.962_w13.697_k8": {},
+        "f10.962_w14.020_k8": {},
+        "f10.962_w15.171_k8": {},
+        "f7.809_w15.169_k8": {
+          "dtheta_T2-_p3_Q0.01": []
+        },
+        "f8.344_w15.169_k8": {
+          "dtheta_T2-_p3_Q0.01": []
+        },
+        "f8.395_w13.915_k10": {
+          "dtheta_T2-_p3_Q0.01": []
+        },
+        "f8.395_w13.915_k8": {
+          "dtheta_T2-_p3_Q0.01": []
+        },
+        "f9.564_w15.169_k8": {
+          "dtheta_T2-_p3_Q0.01": []
+        }
+      },
+      "scf_outputs": [
+        "T2-_p1_Q0.01",
+        "T2-_p1_Q0.02",
+        "T2-_p1_Q0.03",
+        "T2-_p1_Q0.05",
+        "T2-_p2_Q0.01",
+        "T2-_p2_Q0.02",
+        "T2-_p2_Q0.03",
+        "T2-_p2_Q0.05",
+        "T2-_p3_Q0.01",
+        "T2-_p3_Q0.02",
+        "T2-_p3_Q0.03",
+        "T2-_p3_Q0.05",
+        "T2-_p4_Q0.01",
+        "T2-_p4_Q0.02",
+        "T2-_p4_Q0.03",
+        "T2-_p4_Q0.05",
+        "T2-_rigid_Q0.03",
+        "T2-_rigid_Q0.05",
+        "base"
+      ],
+      "u_scan_folders": []
     },
-    "data/MnBi2Te4/windows/f10.962_w12.810_k8/base/out": {
-      ".chk": false,
-      ".chk.gz": true,
-      ".eig": true,
-      ".nnkp": true,
-      ".win": true
-    },
-    "data/MnBi2Te4/windows/f10.962_w12.810_k8/T2-_p1_Q0.01/out": {
-      ".chk": false,
-      ".chk.gz": true,
-      ".eig": true,
-      ".nnkp": true,
-      ".win": true
-    },
-    "data/MnBi2Te4/windows/f10.962_w12.810_k8/T2-_p2_Q0.01/out": {
-      ".chk": false,
-      ".chk.gz": true,
-      ".eig": true,
-      ".nnkp": true,
-      ".win": true
-    },
-    "data/MnBi2Te4/windows/f10.962_w12.810_k8/T2-_p3_Q0.01/out": {
-      ".chk": false,
-      ".chk.gz": true,
-      ".eig": true,
-      ".nnkp": true,
-      ".win": true
-    },
-    "data/MnBi2Te4/windows/f10.962_w12.810_k8/T2-_p3_Q0.03/out": {
-      ".chk": false,
-      ".chk.gz": false,
-      ".eig": true,
-      ".nnkp": true,
-      ".win": true
-    },
-    "data/MnBi2Te4/windows/f10.962_w12.810_k8/T2-_p4_Q0.01/out": {
-      ".chk": false,
-      ".chk.gz": true,
-      ".eig": true,
-      ".nnkp": true,
-      ".win": true
+    "Y2Ir2O7": {
+      "windows": {
+        "f12.422_w22.644_k8": {
+          "dtheta_GM2-_p1_Q0.01": [
+            "c2.npz",
+            "dtheta.npz",
+            "klist.npz"
+          ],
+          "dtheta_GM2-_p1_Q0.02": [
+            "c2.npz",
+            "dtheta.npz",
+            "klist.npz"
+          ],
+          "dtheta_GM2-_p1_Q0.03": [
+            "c2.npz",
+            "dtheta.npz",
+            "klist.npz"
+          ],
+          "dtheta_GM2-_p1_Q0.05": [
+            "c2.npz",
+            "dtheta.npz",
+            "klist.npz"
+          ],
+          "dtheta_GM2-_p2_Q0.01": [
+            "c2.npz",
+            "dtheta.npz",
+            "klist.npz"
+          ],
+          "dtheta_GM2-_p2_Q0.02": [
+            "c2.npz",
+            "dtheta.npz",
+            "klist.npz"
+          ],
+          "dtheta_GM2-_p2_Q0.03": [
+            "c2.npz",
+            "dtheta.npz",
+            "klist.npz"
+          ],
+          "dtheta_GM2-_p2_Q0.05": [
+            "c2.npz",
+            "dtheta.npz",
+            "klist.npz"
+          ],
+          "dtheta_GM2-_p3_Q0.01": [
+            "c2.npz",
+            "dtheta.npz",
+            "klist.npz"
+          ],
+          "dtheta_GM2-_p3_Q0.02": [
+            "c2.npz",
+            "dtheta.npz",
+            "klist.npz"
+          ],
+          "dtheta_GM2-_p3_Q0.03": [
+            "c2.npz",
+            "dtheta.npz",
+            "klist.npz"
+          ],
+          "dtheta_GM2-_p3_Q0.05": [
+            "c2.npz",
+            "dtheta.npz",
+            "klist.npz"
+          ],
+          "dtheta_nk12_GM2-_p1_Q0.01": [
+            "klist.npz"
+          ],
+          "dtheta_nk12_GM2-_p2_Q0.01": [
+            "klist.npz"
+          ],
+          "dtheta_nk12_GM2-_p3_Q0.01": [
+            "klist.npz"
+          ],
+          "dtheta_nk4_GM2-_p1_Q0.01": [
+            "klist.npz"
+          ],
+          "dtheta_nk4_GM2-_p2_Q0.01": [
+            "klist.npz"
+          ],
+          "dtheta_nk4_GM2-_p3_Q0.01": [
+            "klist.npz"
+          ],
+          "dtheta_nk6_GM2-_p1_Q0.01": [
+            "klist.npz"
+          ],
+          "dtheta_nk6_GM2-_p2_Q0.01": [
+            "klist.npz"
+          ],
+          "dtheta_nk6_GM2-_p3_Q0.01": [
+            "klist.npz"
+          ],
+          "dtheta_nk8_GM2-_p1_Q0.01": [
+            "klist.npz"
+          ],
+          "dtheta_nk8_GM2-_p2_Q0.01": [
+            "klist.npz"
+          ],
+          "dtheta_nk8_GM2-_p3_Q0.01": [
+            "klist.npz"
+          ]
+        }
+      },
+      "scf_outputs": [
+        "GM2-_p1_Q0.01",
+        "GM2-_p1_Q0.02",
+        "GM2-_p1_Q0.03",
+        "GM2-_p1_Q0.05",
+        "GM2-_p2_Q0.01",
+        "GM2-_p2_Q0.02",
+        "GM2-_p2_Q0.03",
+        "GM2-_p2_Q0.05",
+        "GM2-_p3_Q0.01",
+        "GM2-_p3_Q0.02",
+        "GM2-_p3_Q0.03",
+        "GM2-_p3_Q0.05",
+        "base"
+      ],
+      "u_scan_folders": [
+        "U2.00",
+        "U2.25",
+        "U2.50",
+        "U2.75"
+      ]
     }
   },
   "files": [
     {
+      "path": "analysis/production.py",
+      "bytes": 823,
+      "sha256": "820abb479f468e0e89c04a28e0a5973ccd51cdb4688a07d96413e639f5447455"
+    },
+    {
       "path": "analysis/reproduce_numbers.py",
-      "bytes": 15762,
-      "sha256": "f4534e98c8d1cdad010e335bef67dbe4488ccabeaf947f39f251601dce7f772b"
+      "bytes": 16836,
+      "sha256": "727f25f5364c310c55b4bd2cf2121f1ae58c8880f6d084f50f0a28a32abf63b2"
+    },
+    {
+      "path": "axion_phonon/config.py",
+      "bytes": 2615,
+      "sha256": "bacb2167f3f85b19b9661170db553d318d5eac58c0e26c45ccfed043925a657d"
     },
     {
       "path": "axion_phonon/tube.py",
       "bytes": 4503,
       "sha256": "5799becc91b4a0078829d1b54b3bd33f198fe7f285cafe9beab78ced6726f23d"
+    },
+    {
+      "path": "config/MnBi2Te4.toml",
+      "bytes": 594,
+      "sha256": "e611ddcaed86893ed18c24fc5d7900d002e6a70f04f0a54da24904d54fcc0c58"
+    },
+    {
+      "path": "config/Y2Ir2O7.toml",
+      "bytes": 633,
+      "sha256": "473120e917a55c541f105860f696326d9c30e7c44e39f0e63e6d76c7cce7ffe1"
+    },
+    {
+      "path": "data/MnBi2Te4/dft/base/scf/out/MnBi2Te4.scf.in",
+      "bytes": 2539,
+      "sha256": "905d0bdbec2b62a181b93be6d7dbb14b1adf9d1c5ff020bb3d0fc440f27c7562"
+    },
+    {
+      "path": "data/MnBi2Te4/windows/f10.962_w12.810_k8/base/out/MnBi2Te4.win",
+      "bytes": 24789,
+      "sha256": "5dfa609e98d0d519b7c395cb82cef3b8fa8400a96e19b1f1689fe13e4ef3b8c9"
     },
     {
       "path": "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p1_Q0.01/c2.npz",
@@ -965,6 +1237,16 @@
       "path": "data/MnBi2Te4/windows/f10.962_w12.810_k8/dtheta_T2-_p4_Q0.01/klist.npz",
       "bytes": 382502,
       "sha256": "590e8411825df16884ba3ace8601da08ddfdb07b94bee18e627ce5dbc35428c7"
+    },
+    {
+      "path": "data/Y2Ir2O7/dft/base/scf/out/Y2Ir2O7.scf.in",
+      "bytes": 2937,
+      "sha256": "514cb5ae18ebc4b928e3242ba92218976c75024f39ffa79ff0f02ba80400d22a"
+    },
+    {
+      "path": "data/Y2Ir2O7/windows/f12.422_w22.644_k8/base/out/Y2Ir2O7.win",
+      "bytes": 25265,
+      "sha256": "d5f49d437d119212cf890b41f2459152f18c31d23bb7085dbb1e380ebbb94155"
     },
     {
       "path": "data/Y2Ir2O7/windows/f12.422_w22.644_k8/dtheta_GM2-_p1_Q0.01/c2.npz",

@@ -31,7 +31,7 @@ YIO_MODELS = {"base 214249": "base_{}_214249.npz", "mode 1 214147": "mode1_{}_21
               "mode 2 214151": "mode2_{}_214151.npz", "mode 3 214155": "mode3_{}_214155.npz"}
 MSYM = REPO / "archive/diagnostics/2026-10-22_mbt_mode_symmetry"   # mode{n}_symmetry.npz
 COPIES = {  # meeting copy: source (made by the notebook named in README.md)
-    "c2_distribution.png": REPO / "paper/figures/c2_distribution.png",
+    "c2_distribution.png": REPO / "analysis/figures/c2_distribution/c2_distribution.png",
     "mbt_c2_patterns.png": T2 / "c2_distribution_modes.png",
     "yio_c2_patterns.png": REPO / "data/Y2Ir2O7/phonon/GM2-/c2_distribution_modes.png",
     "pbe_vs_lda_bands.png": REPO / "data/pbe_vs_lda_bands.png",

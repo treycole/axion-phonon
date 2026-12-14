@@ -1,25 +1,19 @@
-# Axion-Phonon Coupling in Magnetic Insulators
+# Axion–phonon coupling in magnetic insulators
 
-Code accompanying the paper **"Exact expression for the Berry connection in the projection gauge"** by Trey Cole and David Vanderbilt. 
+This repository computes how atomic displacements change the Chern–Simons axion angle in MnBi₂Te₄ and Y₂Ir₂O₇.
 
-## 📜 Paper
-The `LaTeX` source code and a PDF of each version of the manuscript can be found in the [paper](/paper) folder. 
+**[Start with the analysis guide](analysis/README.md)** for trial orbitals, energy windows, available amplitudes and U values, and which steps PythTB handles.
 
-## 💻 Results 
+| Task | Entry point |
+|---|---|
+| Reproduce the saved pattern responses | [Both materials](analysis/axion_response/pattern_couplings.ipynb) · [Numerical audit](analysis/reproducibility_report.md) |
+| Follow a single calculation from Wannier90 to the integral | [Explicit MBT Te1 walkthrough](analysis/tutorials/01_dtheta_explicit.ipynb) |
+| Check a live curvature point against production | [PythTB Te1 walkthrough](analysis/tutorials/02_dtheta_pythtb.ipynb) |
+| Find reported values and convergence tests | [Results](RESULTS.md) · [Reproduction instructions](REPRODUCE.md) |
+| Trace a job or inspect the implementation | [Cluster pipeline](workflow/README.md) · [Python package](axion_phonon/) · [Tests](tests/README.md) |
+| Locate material studies and plots | [Material settings](config/) · [Electronic structure](analysis/electronic_structure/) · [Figures](analysis/figures/README.md) |
 
-The [axion_phonon](/axion_phonon/) folder contains the code used to generate the results in the paper.
-
-The notebooks and scripts located in the [analysis](/analysis) folder use this code to generate the figures and tables in the paper.
-
-The data is available at [Zenodo]().
-
-## 📚 Citation
-
-If you use this code in your research, please cite our paper.
-
-
-The `bibtex` for citing our paper can be copied here
-
+Use the `axion` environment. Large calculation files under `data/` and the working manuscript under `paper/draft/` are local. The tracked `paper/main.tex` is an older copy. See [REPRODUCE.md](REPRODUCE.md) for software versions and data layout.
 
 ## Licenses
 
